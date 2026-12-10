@@ -5,8 +5,11 @@ Portal web interactivo alojado en **GitHub Pages** con un **mapa live Ultra-HD p
 - **Web en vivo (GitHub Pages):** `https://proartixproxy-boop.github.io/GTASixGuias/`
 - **Atribución del mapa base:** Teselas Ultra-HD y coordenadas base de [Open GTA 6 Map (fbritoferreira)](https://github.com/fbritoferreira/gta6), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-## Contenido incluido (v1.0)
-- **Mapa Live HD interactivo (Leaflet.js):** zoom suave, filtros por categoría (*Coches Blindados*, *Armas Únicas*, *Cajas Fuertes y Botín*, *Talleres y Mecánicas*), buscador en tiempo real, pantalla completa, etiquetas de zonas y modo **🎯 Coords** para obtener coordenadas píxel exactas al añadir nuevos puntos.
+## Contenido incluido (v2.0)
+- **Diseño editorial limpio sin amontonamiento:** 3 vistas separadas (*Catálogo de Guías*, *Guía Paso a Paso interactiva* y *Mapa completo de Leonida*).
+- **Guías paso a paso interactivas:** selector de pasos (`Paso 1 de N`) con navegación anterior/siguiente y opción de vista completa.
+- **Botón flotante de Mapa (abajo a la derecha dentro de cada guía):** abre un popup limpio con el **Mapa Live Ultra-HD** ya centrado en el edificio exacto (`Zoom 5.5` ampliable a `7.0` sin desenfoque, modo Noche/Día) + **carrusel de capturas descriptivas** (*Mapa 3D*, *Puerta de entrada*, *Ruta de acceso*, *Interior*, etc.).
+- **31 capturas reales en 1080p (WebP) 100% libres de marcas de agua.**
 - **4 Coches Blindados / Resistentes** con mapas regionales, zooms 3D del juego, entradas de infiltración, estadísticas oficiales de Pay 'N' Spray y pruebas balísticas:
   1. **Bravado Devil's Rope Gauntlet** (*Hog Stars Garage*, Ambrosia — `$8,500`)
   2. **Buckingham Bourbon Windsor** (*Sound4Sound Studio*, Stockyard — `$9,500`)

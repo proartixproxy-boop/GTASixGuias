@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GTASixGuias — Mapa Live HD de Leonida y Guías de GTA 6</title>
-  <meta name="description" content="Guías paso a paso de GTA 6 en español con mapa interactivo en HD ampliable de Leonida, coches blindados, armas únicas, cajas fuertes y capturas reales en 1080p.">
+  <title>GTASixGuias — Guías Paso a Paso de GTA 6 y Mapa Ultra-HD</title>
+  <meta name="description" content="Guías limpias paso a paso de GTA 6 en español con mapa interactivo Ultra-HD de Leonida en popup, carrusel de capturas 1080p sin marcas de agua, coches blindados y armas únicas.">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="./css/style.css">
@@ -12,177 +12,124 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#inicio">
-        <span class="brand-badge">VI</span>
+      <a class="brand" href="#inicio" id="brand-home">
+        <span class="brand-mark">VI</span>
         <span>GTASixGuias</span>
       </a>
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a class="nav-btn active" href="#mapa">🗺️ Mapa Live HD</a>
-        <a class="nav-btn" href="#guias">📖 Tutoriales</a>
-        <a class="nav-btn" href="#comparativa">📊 Comparativa</a>
-        <span class="progress-pill" id="progress-counter" title="Tu progreso se guarda automáticamente en este navegador">✓ 0 / 9 conseguidos</span>
+
+      <nav class="nav-tabs" aria-label="Navegación principal">
+        <button type="button" class="nav-tab active" data-view="home">Guías</button>
+        <button type="button" class="nav-tab" data-view="fullmap">Mapa de Leonida</button>
       </nav>
+
+      <span class="progress-badge" id="progress-counter" title="Progreso guardado en este navegador">✓ 0 / 9</span>
     </div>
   </header>
 
-  <main class="container" id="inicio">
-    <section class="hero">
-      <div class="hero-content">
-        <span class="hero-tag">GTA VI · Leonida · Mapa Ultra-HD Multi-Zoom · Capturas 1080p</span>
-        <h1>Mapa Live Ultra-HD de Leonida y Guías Paso a Paso de GTA 6</h1>
+  <!-- ============ VISTA 1: INICIO / CATÁLOGO LIMPIO ============ -->
+  <main class="view is-active" id="view-home">
+    <div class="wrap">
+      <section class="home-hero">
+        <span class="eyebrow">Grand Theft Auto VI · Guías en Español</span>
+        <h1>Guías paso a paso con mapa Ultra-HD</h1>
         <p>
-          Explora el mapa completo de <strong>Leonida por teselas Ultra-HD (1024 px por tesela, sin emborronarse hasta nivel de edificios, piscinas y garajes)</strong> en modo <strong>Noche o Día</strong>,
-          con filtros para <strong>coches blindados, armas únicas, cajas fuertes y talleres</strong>,
-          y tutoriales ilustrados con capturas reales en 1080p.
+          Elige una guía para seguirla paso a paso sin distracciones. Dentro de cada tutorial tendrás un botón flotante
+          en la esquina inferior derecha para abrir el <strong>mapa ampliable de Leonida</strong> y el <strong>carrusel de capturas exactas</strong>.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#mapa">🗺️ Abrir Mapa Live HD</a>
-          <button type="button" class="btn btn-secondary" onclick="window.GTA6_APP.openGuide('devils-rope-gauntlet')">🚗 Coches Blindados (4)</button>
-          <button type="button" class="btn btn-secondary" onclick="window.GTA6_APP.openGuide('armas-unicas-operaciones')">🔫 Armas Únicas y Botín</button>
-          <button type="button" class="btn btn-secondary" onclick="window.GTA6_APP.openGuide('mecanicas-robo-registro')">🔑 Key Cloner y Registro</button>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- MAPA LIVE HD AMPLIABLE -->
-    <section id="mapa">
-      <div class="section-head">
-        <div>
-          <h2>🗺️ Mapa Live Ultra-HD de Leonida (Zoom Máximo Sin Desenfoque)</h2>
-          <p class="section-sub">Teselas 1024×1024 por nivel hasta Zoom 7 (detalle exacto de cada edificio y calle). Pulsa cualquier marcador para acercar al máximo o abrir su guía.</p>
-        </div>
+      <div class="catalog-bar">
+        <div class="pill-group" id="home-cat-pills"></div>
+        <input type="search" id="home-search" class="search-box" placeholder="Buscar coche, arma o zona..." aria-label="Buscar guía">
       </div>
 
-      <div class="map-shell" id="map-shell">
-        <div class="map-toolbar">
-          <div class="filter-group" id="map-filters"></div>
-          <div class="map-tools-right">
-            <input type="search" id="map-search" class="search-input" placeholder="Buscar coche, arma o zona..." aria-label="Buscar en el mapa">
-            <button type="button" class="icon-btn" id="btn-map-style" title="Cambiar entre mapa de Día y Noche">☀️ Día</button>
-            <button type="button" class="icon-btn active" id="btn-map-zones" title="Mostrar u ocultar nombres de zonas">🏷️ Zonas</button>
-            <button type="button" class="icon-btn" id="btn-map-reset" title="Restablecer vista completa de Leonida">⟲ Centrar</button>
-            <button type="button" class="icon-btn" id="btn-map-fullscreen" title="Expandir mapa a pantalla completa">⛶ Pantalla completa</button>
-            <button type="button" class="icon-btn" id="btn-map-coords" title="Mostrar coordenadas exactas al hacer clic para añadir nuevos pines">🎯 Coords</button>
-          </div>
-        </div>
-
-        <div class="map-workspace">
-          <aside class="map-sidebar" id="map-pin-list" aria-label="Lista de ubicaciones en el mapa"></aside>
-          <div class="map-stage">
-            <div id="leonida-map" role="region" aria-label="Mapa interactivo Ultra-HD de Leonida GTA 6"></div>
-            <div class="zoom-hud" id="zoom-hud">Zoom 0.0 · Vista Regional</div>
-            <div class="coord-toast" id="coord-toast"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CATÁLOGO DE GUÍAS -->
-    <section id="guias">
-      <div class="section-head">
-        <div>
-          <h2>📖 Tutoriales Detallados con Capturas 1080p</h2>
-          <p class="section-sub">Cada guía incluye mapas exactos, ruta de infiltración, ficha verificada y botón directo para ubicar el punto en el Mapa Live HD.</p>
-        </div>
-      </div>
-
-      <div class="cat-tabs" id="guide-cat-tabs"></div>
       <div class="guides-grid" id="guides-grid"></div>
-
-      <!-- LECTOR DE TUTORIAL ACTIVO -->
-      <article class="reader-panel" id="guide-reader" aria-live="polite"></article>
-    </section>
-
-    <!-- COMPARATIVA RÁPIDA -->
-    <section id="comparativa">
-      <div class="section-head">
-        <div>
-          <h2>📊 Comparativa Rápida — Coches Blindados y Resistentes</h2>
-          <p class="section-sub">Resumen verificado directamente desde las pantallas de Pay 'N' Spray y WAiNK.</p>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Vehículo</th>
-              <th>Protección Real</th>
-              <th>Ubicación Exacta</th>
-              <th>Vel / Acel / Res</th>
-              <th>Registro</th>
-              <th>Acción</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Bravado Devil's Rope Gauntlet</strong></td>
-              <td>Cristales laminados antibalas + carrocería</td>
-              <td>Hog Stars Garage · Acacia St, Ambrosia</td>
-              <td><code>8.3</code> / <code>8.3</code> / <code>3.5</code></td>
-              <td><strong>$8,500</strong></td>
-              <td>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="window.GTA6_MAP.focusPin('gauntlet', true)">📍 Mapa</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="window.GTA6_APP.openGuide('devils-rope-gauntlet')">📖 Guía</button>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Buckingham Bourbon Windsor</strong></td>
-              <td>Cristales antibalas + resistencia máx. <em>(cerrar capota)</em></td>
-              <td>Sound4Sound Studio · Stockyard</td>
-              <td><code>7.3</code> / <code>7.3</code> / <code>4.7</code></td>
-              <td><strong>$9,500</strong></td>
-              <td>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="window.GTA6_MAP.focusPin('windsor', true)">📍 Mapa</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="window.GTA6_APP.openGuide('bourbon-windsor')">📖 Guía</button>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Granforma Tsunami Zorrusso</strong></td>
-              <td>Neumáticos 100% antibalas <em>(cristales ceden)</em></td>
-              <td>Mansión Palladia Lane · Peacock Estates</td>
-              <td><code>8.6</code> / <code>8.6</code> / <code>4.0</code></td>
-              <td><strong>$87,400</strong></td>
-              <td>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="window.GTA6_MAP.focusPin('zorrusso', true)">📍 Mapa</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="window.GTA6_APP.openGuide('tsunami-zorrusso')">📖 Guía</button>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Canis Gunrunner Kamacho</strong></td>
-              <td>Todoterreno 4x4 blindado táctico</td>
-              <td>Leonida Carrier Warehouse · Balsero</td>
-              <td>4x4 táctico militar</td>
-              <td><strong>$6,700</strong></td>
-              <td>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="window.GTA6_MAP.focusPin('kamacho', true)">📍 Mapa</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="window.GTA6_APP.openGuide('gunrunner-kamacho')">📖 Guía</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <!-- LIGHTBOX 1080p -->
+  <!-- ============ VISTA 2: GUÍA DEDICADA PASO A PASO ============ -->
+  <section class="view" id="view-guide" aria-live="polite">
+    <div class="wrap-narrow" id="guide-container"></div>
+  </section>
+
+  <!-- ============ VISTA 3: MAPA COMPLETO DE LEONIDA ============ -->
+  <section class="view" id="view-fullmap">
+    <div class="fullmap-shell">
+      <div class="fullmap-card">
+        <div class="fullmap-bar">
+          <div class="pill-group" id="fullmap-filters"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="search" id="fullmap-search" class="search-box" style="min-width:190px;padding:7px 11px" placeholder="Filtrar marcadores...">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-full-style">☀️ Día</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-full-reset">⟲ Centrar</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-full-coords">🎯 Coords</button>
+          </div>
+        </div>
+        <div class="fullmap-grid">
+          <aside class="fullmap-list" id="fullmap-list"></aside>
+          <div class="fullmap-stage">
+            <div id="full-leonida-map"></div>
+            <div class="zoom-hud" id="full-zoom-hud">Zoom 0.0</div>
+            <div class="coord-toast" id="full-coord-toast"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOTÓN FLOTANTE DE MAPA (ABAJO A LA DERECHA DENTRO DE CADA GUÍA) ============ -->
+  <button type="button" class="map-fab" id="guide-map-fab" aria-label="Abrir mapa interactivo y capturas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+      <line x1="9" y1="3" x2="9" y2="18"></line>
+      <line x1="15" y1="6" x2="15" y2="21"></line>
+    </svg>
+    <span>Mapa y capturas</span>
+  </button>
+
+  <!-- ============ POPUP MODAL: MAPA ULTRA-HD + CARRUSEL DE CAPTURAS ============ -->
+  <div class="modal-backdrop" id="guide-map-modal" role="dialog" aria-modal="true" aria-labelledby="modal-guide-title">
+    <div class="map-modal">
+      <div class="map-modal-head">
+        <div class="map-modal-title">
+          <h3 id="modal-guide-title">Mapa de ubicación</h3>
+          <p id="modal-guide-zone"></p>
+        </div>
+        <div class="map-modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-popup-style">☀️ Día</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-popup-zoommax">🔍 Zoom Máx</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-popup-close">✕ Cerrar</button>
+        </div>
+      </div>
+
+      <div class="map-modal-body">
+        <div class="modal-map-pane">
+          <div id="popup-map"></div>
+          <div class="zoom-hud" id="popup-zoom-hud">Zoom 5.5 · Ultra-HD</div>
+        </div>
+
+        <div class="modal-info-pane">
+          <div class="carousel-card" id="popup-carousel"></div>
+          <div class="popup-facts" id="popup-facts"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VISOR PANTALLA COMPLETA 1080p ============ -->
   <div class="lightbox" id="lightbox" onclick="window.GTA6_APP.closeLightbox()">
     <button type="button" class="lb-close" onclick="window.GTA6_APP.closeLightbox()">✕ Cerrar</button>
-    <div class="lightbox-stage" onclick="event.stopPropagation()">
-      <img id="lb-img" src="" alt="">
-    </div>
-    <p class="lb-caption" id="lb-caption"></p>
+    <img id="lb-img" src="" alt="" onclick="event.stopPropagation()">
+    <p id="lb-caption"></p>
   </div>
 
   <footer>
     <div class="footer-inner">
       <div>
-        <strong>GTASixGuias</strong> — Portal interactivo de guías de GTA 6 con mapa HD ampliable de Leonida.<br>
-        Progreso guardado localmente en tu navegador · Proyecto abierto en <a href="https://github.com/proartixproxy-boop/GTASixGuias" target="_blank" rel="noopener">GitHub</a>.
+        <strong>GTASixGuias</strong> · Proyecto abierto en <a href="https://github.com/proartixproxy-boop/GTASixGuias" target="_blank" rel="noopener">GitHub</a>
       </div>
       <div>
-        Fuentes de capturas 1080p verificadas: Mente Creativa, Mr Lawrence, HUNT N PLAY, BestGamesJustin y guías de Sound4Sound Studio.<br>
-        Teselas Ultra-HD y coordenadas base de <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a> bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+        Mapa Ultra-HD cortesía de <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
       </div>
     </div>
   </footer>

@@ -1,11 +1,7 @@
 /* =========================================================
-   GTASixGuias — Base de datos modular de Mapa Ultra-HD (Tiles) y Guías
-   Motor de mapa: teselas multi-zoom 1024px (equivalente 131K px en Zoom 7)
-   con modo Día y Noche cortesía de Open GTA 6 Map (CC BY 4.0).
-
-   Para añadir un nuevo coche, arma o secreto:
-   1. Activa "🎯 Coords" en el mapa, haz zoom máximo al edificio y copia [x, y]
-   2. Añade el marcador en PINS y su guía detallada en GUIDES
+   GTASixGuias — Base de datos modular v2.0
+   Mapa Ultra-HD por teselas 1024px (Open GTA 6 Map, CC BY 4.0)
+   Todas las capturas 1080p libres de marcas de agua.
    ========================================================= */
 
 window.GTA6_DATA = {
@@ -16,22 +12,20 @@ window.GTA6_DATA = {
       night: { label: "🌙 Noche", bg: "#09182c" },
       day:   { label: "☀️ Día",   bg: "#015a90" }
     },
-    // Área real de teselas de Leonida en unidades 0..1024
     bounds: { minX: 160, minY: 160, maxX: 832, maxY: 800 },
     minZoom: -0.5,
     maxZoom: 7,
-    maxNativeZoom: 5, // Cada tesela de zoom 5 es 1024x1024px (4x Retina sobre tileSize 256 -> nitidez 1:1 hasta Zoom 7)
+    maxNativeZoom: 5,
     focusZoom: 5.5
   },
 
   categories: {
-    coches:    { label: "Coches Blindados",       icon: "🚗", color: "#ff2e97" },
-    armas:     { label: "Armas Únicas",           icon: "🔫", color: "#2de2e6" },
-    botin:     { label: "Cajas Fuertes y Botín",  icon: "💰", color: "#ffbe3b" },
-    mecanicas: { label: "Talleres y Mecánicas",   icon: "🔧", color: "#a78bfa" }
+    coches:    { label: "Coches Blindados",      icon: "🚗", color: "#e11d74" },
+    armas:     { label: "Armas Únicas",          icon: "🔫", color: "#38bdf8" },
+    botin:     { label: "Cajas Fuertes y Botín", icon: "💰", color: "#f59e0b" },
+    mecanicas: { label: "Talleres y Mecánicas",  icon: "🔧", color: "#a78bfa" }
   },
 
-  // Etiquetas de regiones y barrios (coordenadas exactas 0..1024)
   zones: [
     { name: "Mount Kalaga",       x: 404.8, y: 312.9 },
     { name: "Lake Leonida",       x: 450.3, y: 364.1 },
@@ -53,7 +47,6 @@ window.GTA6_DATA = {
     { name: "Key Lento",          x: 437.0, y: 700.4 }
   ],
 
-  // Pines con precisión exacta a nivel de edificio/habitación (unidades 0..1024)
   pins: [
     {
       id: "gauntlet",
@@ -65,10 +58,8 @@ window.GTA6_DATA = {
       y: 384.6,
       trackable: true,
       price: "$8,500 registro",
-      shortDesc: "Muscle car con cristales laminados antibalas y gran carrocería. Entra por el tragaluz del tejado.",
-      thumb: "./assets/img/06_gauntlet_stats_registro.webp",
-      map3d: "./assets/img/02_gauntlet_mapa_exacto.webp",
-      map3dCap: "Mapa 3D exacto en el juego: Hog Stars Garage en Acacia St (Ambrosia)."
+      shortDesc: "Muscle car con cristales laminados antibalas y gran carrocería dentro del taller Hog Stars.",
+      thumb: "./assets/img/06_gauntlet_stats_registro.webp"
     },
     {
       id: "windsor",
@@ -80,10 +71,8 @@ window.GTA6_DATA = {
       y: 451.7,
       trackable: true,
       price: "$9,500 registro",
-      shortDesc: "Descapotable de lujo con cristales antibalas y resistencia 4.7. Sin localizador; recuerda cerrar la capota.",
-      thumb: "./assets/img/13_windsor_stats_taller.webp",
-      map3d: "./assets/img/09_windsor_mapa_exacto.webp",
-      map3dCap: "Mapa 3D exacto: Sound4Sound Studio justo debajo del cruce elevado de Stockyard."
+      shortDesc: "Descapotable de lujo con cristales antibalas y resistencia 4.7. Sin localizador; cierra la capota.",
+      thumb: "./assets/img/13_windsor_stats_taller.webp"
     },
     {
       id: "zorrusso",
@@ -95,10 +84,8 @@ window.GTA6_DATA = {
       y: 595.6,
       trackable: true,
       price: "$87,400 registro",
-      shortDesc: "Superdeportivo élite (Vel 8.6) con neumáticos 100% antibalas. Oculto tras la puerta marrón del garaje.",
-      thumb: "./assets/img/19_zorrusso_stats_registro.webp",
-      map3d: "./assets/img/15_zorrusso_mapa_exacto.webp",
-      map3dCap: "Mapa 3D exacto: penúltima mansión del extremo sur en la isla este de Peacock Estates."
+      shortDesc: "Superdeportivo élite (Vel 8.6) con neumáticos 100% antibalas en el garaje privado de Gil.",
+      thumb: "./assets/img/18_zorrusso_interior_garaje.webp"
     },
     {
       id: "kamacho",
@@ -110,10 +97,8 @@ window.GTA6_DATA = {
       y: 490.8,
       trackable: true,
       price: "$6,700 registro",
-      shortDesc: "Todoterreno táctico 4x4 blindado con camuflaje hexagonal. Infiltración por escalera y escotilla del tejado.",
-      thumb: "./assets/img/24_kamacho_vehiculo_garaje.webp",
-      map3d: "./assets/img/22_kamacho_mapa_exacto.webp",
-      map3dCap: "Mapa exacto en el juego: Robbery Opportunity en Leonida Carrier Warehouse (Balsero)."
+      shortDesc: "Todoterreno táctico 4x4 blindado con camuflaje hexagonal en la bahía sureste del almacén.",
+      thumb: "./assets/img/24_kamacho_vehiculo_garaje.webp"
     },
     {
       id: "grx556",
@@ -125,10 +110,8 @@ window.GTA6_DATA = {
       y: 489.59,
       trackable: true,
       price: "Gratis (Operación ilegal)",
-      shortDesc: "Variante táctica camuflada del Duke 556 dentro de una maleta negra rígida en la planta baja del almacén.",
-      thumb: "./assets/img/25_grx556_caja_arma.webp",
-      map3d: "./assets/img/22_kamacho_mapa_exacto.webp",
-      map3dCap: "Ubicación del Leonida Carrier Warehouse en Balsero (norte de VCIA)."
+      shortDesc: "Variante táctica camuflada del Duke 556 en la planta baja del almacén de Balsero.",
+      thumb: "./assets/img/25_grx556_caja_arma.webp"
     },
     {
       id: "san4san-k17",
@@ -140,10 +123,8 @@ window.GTA6_DATA = {
       y: 451.97,
       trackable: true,
       price: "Gratis (Operación ilegal)",
-      shortDesc: "Pistola exclusiva con camuflaje urbano en el maletín del cuarto trasero junto a la caja de EXPLOSIVES.",
-      thumb: "./assets/img/30_san4san_k17_pistola.webp",
-      map3d: "./assets/img/09_windsor_mapa_exacto.webp",
-      map3dCap: "Ubicación del complejo Sound4Sound Studio bajo las autopistas de Stockyard."
+      shortDesc: "Pistola exclusiva con camuflaje urbano junto a la caja de EXPLOSIVES en el cuarto trasero.",
+      thumb: "./assets/img/30_san4san_k17_pistola.webp"
     },
     {
       id: "crowex-balsero",
@@ -155,10 +136,8 @@ window.GTA6_DATA = {
       y: 490.0,
       trackable: true,
       price: "Botín de alto valor",
-      shortDesc: "Reloj de lujo sobre el escritorio y caja fuerte en la oficina contigua (código en nota del despacho: 9256).",
-      thumb: "./assets/img/28_balsero_caja_fuerte.webp",
-      map3d: "./assets/img/22_kamacho_mapa_exacto.webp",
-      map3dCap: "Leonida Carrier Warehouse en Balsero (mismo edificio que el Kamacho y el GRX-556)."
+      shortDesc: "Reloj de lujo en el despacho y caja fuerte en la habitación verde contigua (código 9256).",
+      thumb: "./assets/img/28_balsero_caja_fuerte.webp"
     },
     {
       id: "safe-sound4sound",
@@ -170,10 +149,8 @@ window.GTA6_DATA = {
       y: 452.4,
       trackable: true,
       price: "Efectivo directo",
-      shortDesc: "Caja fuerte en la cabina de grabación iluminada en violeta; se fuerza directamente con el dial (sin código).",
-      thumb: "./assets/img/29_sound4sound_caja_fuerte.webp",
-      map3d: "./assets/img/09_windsor_mapa_exacto.webp",
-      map3dCap: "Sound4Sound Studio en Stockyard (noroeste de Vice City)."
+      shortDesc: "Caja fuerte dentro de la cabina de grabación iluminada en violeta (se abre directo con dial).",
+      thumb: "./assets/img/29_sound4sound_caja_fuerte.webp"
     },
     {
       id: "pns-ambrosia",
@@ -185,10 +162,8 @@ window.GTA6_DATA = {
       y: 386.5,
       trackable: false,
       price: "Taller de registro",
-      shortDesc: "El taller más rápido al salir de Hog Stars Garage para registrar el Devil's Rope Gauntlet ($8,500).",
-      thumb: "./assets/img/06_gauntlet_stats_registro.webp",
-      map3d: "./assets/img/01_gauntlet_mapa_regional.webp",
-      map3dCap: "Ambrosia, junto al taller Hog Stars."
+      shortDesc: "Taller inmediato al salir de Hog Stars Garage para registrar el Devil's Rope Gauntlet ($8,500).",
+      thumb: "./assets/img/06_gauntlet_stats_registro.webp"
     },
     {
       id: "pns-gellhorn",
@@ -200,10 +175,8 @@ window.GTA6_DATA = {
       y: 389.9,
       trackable: false,
       price: "Taller de registro",
-      shortDesc: "Taller clásico del Condado de Kelly para registrar vehículos robados y reparar daños de combate.",
-      thumb: "./assets/img/06_gauntlet_stats_registro.webp",
-      map3d: "./assets/img/01_gauntlet_mapa_regional.webp",
-      map3dCap: "Zona oeste del Condado de Kelly (Port Gellhorn)."
+      shortDesc: "Taller de referencia en el oeste del Condado de Kelly para reparaciones y registros.",
+      thumb: "./assets/img/06_gauntlet_stats_registro.webp"
     },
     {
       id: "pns-stockyard",
@@ -215,10 +188,8 @@ window.GTA6_DATA = {
       y: 457.4,
       trackable: false,
       price: "Taller de registro",
-      shortDesc: "A solo unas manzanas de Sound4Sound Studio: ideal para registrar el Buckingham Bourbon Windsor ($9,500).",
-      thumb: "./assets/img/13_windsor_stats_taller.webp",
-      map3d: "./assets/img/08_windsor_mapa_regional.webp",
-      map3dCap: "Vice-Dale County: Pay 'N' Spray junto al distrito de Stockyard."
+      shortDesc: "A pocas manzanas de Sound4Sound Studio para registrar el Buckingham Bourbon Windsor ($9,500).",
+      thumb: "./assets/img/13_windsor_stats_taller.webp"
     },
     {
       id: "pns-balsero",
@@ -230,10 +201,8 @@ window.GTA6_DATA = {
       y: 500.8,
       trackable: false,
       price: "Taller de registro",
-      shortDesc: "El taller más cercano al Leonida Carrier Warehouse para registrar el Canis Gunrunner Kamacho ($6,700).",
-      thumb: "./assets/img/24_kamacho_vehiculo_garaje.webp",
-      map3d: "./assets/img/21_kamacho_mapa_regional.webp",
-      map3dCap: "Balsero, al norte del aeropuerto internacional VCIA."
+      shortDesc: "Taller más cercano al Leonida Carrier Warehouse para registrar el Canis Gunrunner Kamacho ($6,700).",
+      thumb: "./assets/img/24_kamacho_vehiculo_garaje.webp"
     },
     {
       id: "pns-hamlet",
@@ -245,10 +214,8 @@ window.GTA6_DATA = {
       y: 619.6,
       trackable: false,
       price: "Taller de registro",
-      shortDesc: "El taller más rápido al salir de Peacock Estates para registrar el Granforma Tsunami Zorrusso ($87,400).",
-      thumb: "./assets/img/19_zorrusso_stats_registro.webp",
-      map3d: "./assets/img/14_zorrusso_mapa_regional.webp",
-      map3dCap: "Hamlet, justo al oeste de las islas de Peacock Estates."
+      shortDesc: "El taller más rápido al salir de Peacock Estates para registrar el Tsunami Zorrusso ($87,400).",
+      thumb: "./assets/img/18_zorrusso_interior_garaje.webp"
     },
     {
       id: "key-cloner",
@@ -260,32 +227,29 @@ window.GTA6_DATA = {
       y: 483.3,
       trackable: true,
       price: "Misión Cap. 3 (Randy)",
-      shortDesc: "Completa 'Clonin' Keys, Makin' Gs' en Ocean Beach para desbloquear la app que abre superdeportivos sin llave.",
-      thumb: "./assets/img/18_zorrusso_interior_garaje.webp",
-      map3d: "./assets/img/08_windsor_mapa_regional.webp",
-      map3dCap: "Costa este de Vice City (Ocean Beach)."
+      shortDesc: "Completa 'Clonin' Keys, Makin' Gs' en Ocean Beach para abrir superdeportivos sin llave.",
+      thumb: "./assets/img/19_zorrusso_stats_registro.webp"
     }
   ],
 
-  // Guías detalladas completas
   guides: [
     {
       id: "devils-rope-gauntlet",
       pinId: "gauntlet",
+      relatedPins: ["gauntlet", "pns-ambrosia"],
       cat: "coches",
-      badge: "Coche Blindado #1",
+      badge: "Coche Blindado",
       price: "$8,500 registro",
       title: "Bravado Devil's Rope Gauntlet",
-      subtitle: "Muscle Car con cristales laminados antibalas — el más equilibrado y fácil de conseguir",
-      location: "Hog Stars Garage · Acacia St, Ambrosia (Condado de Kelly)",
+      subtitle: "Muscle Car con cristales laminados antibalas — rápido, resistente y fácil de guardar.",
+      location: "Hog Stars Garage · Acacia St, Ambrosia",
       cover: "./assets/img/06_gauntlet_stats_registro.webp",
-      summary: "Escondido en el taller de moteros Hog Stars al suroeste del Lago Leónida. Tiene cristales verdes laminados que absorben ráfagas directas y no exige localizador avanzado.",
-      specs: [
-        ["Tipo", "Muscle Car especial"],
-        ["Protección real", "Cristales laminados antibalas + chasis resistente"],
-        ["Coste de registro", "$8,500 (Pay 'N' Spray Ambrosia / Port Gellhorn)"],
-        ["Localizador", "Sin localizador avanzado obligatorio"],
-        ["Rating taller", "169 Off-road / 761 [A]"]
+      summary: "Escondido en el taller motero Hog Stars al suroeste del Lago Leónida. Cristales laminados antibalas sin localizador avanzado obligatorio.",
+      facts: [
+        { k: "Protección", v: "Cristales antibalas + chasis" },
+        { k: "Registro", v: "$8,500" },
+        { k: "Localizador", v: "Sin rastreador avanzado" },
+        { k: "Zona", v: "Ambrosia (Acacia St)" }
       ],
       stats: [
         { label: "Velocidad", val: 8.3 },
@@ -294,35 +258,43 @@ window.GTA6_DATA = {
         { label: "Todoterreno", val: 2.9 },
         { label: "Resistencia", val: 3.5 }
       ],
-      callout: "<strong>Truco vital:</strong> antes de entrar en un tiroteo, asegúrate desde el menú del vehículo de llevar las <strong>ventanillas subidas</strong> y NO cambies cristales ni ruedas de serie en el taller.",
-      maps: [
-        { src: "./assets/img/01_gauntlet_mapa_regional.webp", cap: "Mapa regional: Ambrosia (Acacia St), al suroeste del Lago Leónida y al noroeste de Belville." },
-        { src: "./assets/img/02_gauntlet_mapa_exacto.webp", cap: "Mapa 3D a nivel de calle: edificio exacto de Hog Stars Garage detrás del lavadero." }
+      tip: "<strong>Consejo importante:</strong> asegúrate de llevar las <strong>ventanillas subidas</strong> desde el menú del vehículo antes de un tiroteo y no cambies cristales ni ruedas en el taller para no perder el blindaje de serie.",
+      carousel: [
+        { role: "🗺️ Mapa regional", img: "./assets/img/01_gauntlet_mapa_regional.webp", cap: "Ubicación de Hog Stars Garage en Ambrosia, al suroeste del Lago Leónida." },
+        { role: "📍 Mapa 3D exacto", img: "./assets/img/02_gauntlet_mapa_exacto.webp", cap: "Edificio exacto del taller en Acacia St, detrás de Big Joe's Car Wash." },
+        { role: "🚪 Puerta de entrada", img: "./assets/img/03_gauntlet_fachada_hog_stars.webp", cap: "Fachada reconocible con el cartel HOG STARS, bandera de EE. UU. y motos fuera." },
+        { role: "🏢 Nave interior", img: "./assets/img/04_gauntlet_tejado_tragaluz.webp", cap: "Acceso al interior del taller donde aguarda el vehículo de la banda." },
+        { role: "🚗 Vehículo aparcado", img: "./assets/img/05_gauntlet_interior_taller.webp", cap: "El Devil's Rope Gauntlet estacionado en el centro mirando al portón de salida." },
+        { role: "🛡️ Prueba en combate", img: "./assets/img/07_gauntlet_prueba_balas.webp", cap: "Resistencia real bajo disparos directos de la policía." }
       ],
       steps: [
         {
-          title: "Localiza la fachada de Hog Stars Garage en Acacia St",
-          text: "Conduce hasta el centro industrial de Ambrosia y busca el taller con el cartel gigante 'HOG STARS', la bandera de EE. UU. colgada en la fachada y motos aparcadas delante. Justo pegados a la pared verás contenedores verdes.",
+          short: "Mapa",
+          title: "Dirígete a Hog Stars Garage en Ambrosia",
+          text: "Abre el mapa y fija rumbo a Ambrosia (Condado de Kelly, justo al suroeste del Lago Leónida). El taller de la banda motera Final Chapter está en Acacia St, justo detrás de Big Joe's Car Wash y a una manzana del Pay 'N' Spray de Ambrosia.",
+          img: "./assets/img/01_gauntlet_mapa_regional.webp",
+          cap: "Ubicación exacta de Hog Stars Garage en Ambrosia."
+        },
+        {
+          short: "Fachada",
+          title: "Reconoce la entrada y prepara el acceso",
+          text: "Verás la fachada baja con el cartel 'HOG STARS', una gran bandera estadounidense y dos contenedores verdes a la izquierda. Puedes colarte rodeando el edificio y subiendo al tejado por el contenedor para caer por el tragaluz abierto, o entrar despejando la entrada.",
           img: "./assets/img/03_gauntlet_fachada_hog_stars.webp",
-          cap: "Fachada exterior del taller Hog Stars en Ambrosia."
+          cap: "Fachada exterior de Hog Stars Garage con los contenedores junto al muro."
         },
         {
-          title: "Infiltración limpia por el tragaluz del tejado",
-          text: "Rodea el edificio por el lateral, sube al tejado metálico usando el contenedor o el lateral trasero y busca el tragaluz abierto. Déjate caer por él para aterrizar directamente dentro del taller junto al coche.",
-          img: "./assets/img/04_gauntlet_tejado_tragaluz.webp",
-          cap: "Tragaluz abierto en el tejado que da acceso directo al taller."
-        },
-        {
-          title: "Sube al Devil's Rope Gauntlet y escapa hacia el taller",
-          text: "El muscle car oscuro con vinilo de alambre de púas naranja está aparcado justo debajo de los tragaluces encarando la salida. Arráncalo, acelera hacia la calle y llévalo al Pay 'N' Spray de Ambrosia (a una manzana) o Port Gellhorn para registrarlo por $8,500.",
+          short: "Interior",
+          title: "Localiza el Devil's Rope Gauntlet en el taller",
+          text: "Justo en el centro de la nave, debajo de los tragaluces del techo, encontrarás el muscle car oscuro con pintura de alambre de púas naranja mirando directamente hacia la salida principal.",
           img: "./assets/img/05_gauntlet_interior_taller.webp",
-          cap: "El Bravado Devil's Rope Gauntlet aparcado dentro de Hog Stars Garage."
+          cap: "El Bravado Devil's Rope Gauntlet dentro del taller."
         },
         {
-          title: "Regístralo y comprueba sus cristales blindados",
-          text: "Una vez registrado en Pay 'N' Spray, queda vinculado permanentemente a tu garaje. Sus cristales con tinte verde laminado aguantan múltiples disparos de fusil/subfusil a quemarropa antes de romperse.",
+          short: "Escape y registro",
+          title: "Sube las ventanillas, escapa y regístralo por $8,500",
+          text: "Acelera recto por el portón abierto, despista a los moteros y llévalo al Pay 'N' Spray de Ambrosia (o Port Gellhorn) para registrarlo definitivamente por $8,500. Recuerda mantener las ventanillas subidas en tiroteos.",
           img: "./assets/img/07_gauntlet_prueba_balas.webp",
-          cap: "Prueba balística real: el cristal laminado verde absorbe impactos de ráfaga."
+          cap: "Con las ventanillas subidas resiste fuego directo en persecuciones."
         }
       ]
     },
@@ -330,20 +302,20 @@ window.GTA6_DATA = {
     {
       id: "bourbon-windsor",
       pinId: "windsor",
+      relatedPins: ["windsor", "san4san-k17", "safe-sound4sound", "pns-stockyard"],
       cat: "coches",
-      badge: "Coche Blindado #2",
+      badge: "Coche Blindado",
       price: "$9,500 registro",
       title: "Buckingham Bourbon Windsor",
-      subtitle: "Descapotable de lujo con la mayor resistencia estructural (4.7) y sin localizador",
-      location: "Sound4Sound Studio · Noroeste de Stockyard (Vice City)",
+      subtitle: "Descapotable de lujo con resistencia estructural 4.7 y sin localizador.",
+      location: "Sound4Sound Studio · Stockyard (Vice City)",
       cover: "./assets/img/13_windsor_stats_taller.webp",
-      summary: "Oculto dentro del plató fotográfico de la banda San4San bajo el nudo elevado de autopistas de Stockyard. Sin localizador, cristales antibalas y gran valor de venta ($22,150).",
-      specs: [
-        ["Tipo", "Descapotable / Sedán de lujo"],
-        ["Protección real", "Cristales antibalas + resistencia 4.7 (cierra la capota)"],
-        ["Coste de registro", "$9,500 (Valor de venta: $22,150)"],
-        ["Acceso / Localizador", "Sin llave / NINGUNO"],
-        ["Rating taller", "389 Off-road / 607 [A]"]
+      summary: "Aparcado dentro del plató fotográfico de Sound4Sound bajo el cruce elevado de autopistas de Stockyard. Sin localizador y $22,150 de valor de venta.",
+      facts: [
+        { k: "Protección", v: "Cristales antibalas · Res. 4.7" },
+        { k: "Registro / Venta", v: "$9,500 / $22,150" },
+        { k: "Localizador", v: "NINGUNO (Sin llave)" },
+        { k: "Zona", v: "Stockyard, Vice City" }
       ],
       stats: [
         { label: "Velocidad", val: 7.3 },
@@ -352,35 +324,43 @@ window.GTA6_DATA = {
         { label: "Todoterreno", val: 4.6 },
         { label: "Resistencia", val: 4.7 }
       ],
-      callout: "<strong>¡Imprescindible antes de salir!</strong> Aparece descapotado. Abre el menú <strong>VEHÍCULO → TOLDO CONVERTIBLE → CERRAR TOLDO (X)</strong> para protegerte la espalda y activar la cobertura completa.",
-      maps: [
-        { src: "./assets/img/08_windsor_mapa_regional.webp", cap: "Mapa regional de Vice-Dale County: marcador en el distrito de Stockyard (noroeste de Vice City)." },
-        { src: "./assets/img/09_windsor_mapa_exacto.webp", cap: "Mapa 3D exacto en español: edificio Sound4Sound justo debajo del cruce de autopistas." }
+      tip: "<strong>Paso obligatorio:</strong> el coche aparece descapotado. En cuanto subas, abre el menú <strong>VEHÍCULO → TOLDO CONVERTIBLE → CERRAR TOLDO (X)</strong> para cubrir la parte trasera.",
+      carousel: [
+        { role: "🗺️ Mapa regional", img: "./assets/img/08_windsor_mapa_regional.webp", cap: "Distrito de Stockyard al noroeste de Vice City (Condado de Vice-Dale)." },
+        { role: "📍 Mapa 3D exacto", img: "./assets/img/09_windsor_mapa_exacto.webp", cap: "Sound4Sound Studio justo debajo del gran nudo de autopistas elevadas." },
+        { role: "🚪 Puerta de entrada", img: "./assets/img/10_windsor_entrada_estudio.webp", cap: "Verja metálica negra del recinto junto al mural amarillo y rojo." },
+        { role: "📸 Plató fotográfico", img: "./assets/img/11_windsor_plato_foto.webp", cap: "El Buckingham Bourbon Windsor dorado/naranja bajo los focos del plató." },
+        { role: "⚙️ Menú toldo y ficha", img: "./assets/img/12_windsor_menu_toldo_ficha.webp", cap: "Opción CERRAR TOLDO y ficha oficial confirmando LOCALIZADOR: NINGUNO." },
+        { role: "🚗 Exterior listo", img: "./assets/img/13_windsor_stats_taller.webp", cap: "Vista en calle con la capota subida camino al Pay 'N' Spray." }
       ],
       steps: [
         {
-          title: "Ubica la entrada del recinto Sound4Sound Studio",
-          text: "Llega debajo de los grandes pilares de la autopista en Stockyard y busca la verja metálica negra junto al edificio con el llamativo mural amarillo y rojo en el lateral derecho. Puedes colarte por las puertas dobles del oeste en sigilo o despejar a los guardias de San4San.",
+          short: "Mapa",
+          title: "Localiza Sound4Sound Studio bajo las autopistas de Stockyard",
+          text: "Conduce al extremo noroeste de Vice City, justo debajo del enorme cruce elevado de autopistas en Stockyard. El estudio de la banda San4San ocupa la nave situada inmediatamente al sur de las rampas.",
+          img: "./assets/img/09_windsor_mapa_exacto.webp",
+          cap: "Ubicación 3D exacta de Sound4Sound Studio."
+        },
+        {
+          short: "Entrada",
+          title: "Infiltra el recinto por la verja o el acceso lateral",
+          text: "Reconocerás la entrada por la verja metálica negra bajo los pilares del puente y el gran mural amarillo y rojo a la derecha. Puedes entrar en sigilo por las puertas dobles del lateral oeste o despejar a los guardias de San4San.",
           img: "./assets/img/10_windsor_entrada_estudio.webp",
-          cap: "Entrada exterior de Sound4Sound Studio bajo el paso elevado."
+          cap: "Puerta exterior del recinto Sound4Sound Studio."
         },
         {
-          title: "Avanza al plató fotográfico en el ala noroeste",
-          text: "Cruza el pasillo interior hacia la nave con fondo blanco infinito y focos de estudio. Allí brilla el Buckingham Bourbon Windsor naranja/dorado nacarado. (Aprovecha para recoger la pistola San4San K17 y abrir la caja fuerte del estudio).",
+          short: "Plató",
+          title: "Encuentra el coche en el plató fotográfico",
+          text: "Accede a la gran sala con fondo blanco infinito y focos profesionales en el ala noroeste del edificio: allí está estacionado el Buckingham Bourbon Windsor naranja nacarado con llantas doradas.",
           img: "./assets/img/11_windsor_plato_foto.webp",
-          cap: "El Buckingham Bourbon Windsor aparcado dentro del estudio fotográfico."
+          cap: "El Buckingham Bourbon Windsor dentro del plató fotográfico."
         },
         {
-          title: "Cierra el toldo convertible y revisa su ficha",
-          text: "Al subirte verás en la ficha oficial que no tiene localizador ('LOCALIZADOR: NINGUNO') y que registrarlo cuesta $9,500. Antes de atravesar la verja de salida, selecciona 'TOLDO CONVERTIBLE' y pulsa X ('CERRAR TOLDO').",
+          short: "Capota y registro",
+          title: "Cierra el toldo convertible y regístralo en Stockyard",
+          text: "Antes de salir, entra en VEHÍCULO → TOLDO CONVERTIBLE y pulsa X (CERRAR TOLDO). No lleva localizador, así que atraviesa la verja y llévalo al Pay 'N' Spray de Stockyard (a unas manzanas) para registrarlo por $9,500.",
           img: "./assets/img/12_windsor_menu_toldo_ficha.webp",
-          cap: "Menú de vehículo en español para cerrar el toldo y ficha oficial de registro ($9,500)."
-        },
-        {
-          title: "Regístralo en Pay 'N' Spray — Stockyard",
-          text: "Atraviesa el portón de salida, despista a la banda y conduce apenas unas manzanas hasta el Pay 'N' Spray de Stockyard para registrarlo como vehículo personal.",
-          img: "./assets/img/13_windsor_stats_taller.webp",
-          cap: "Buckingham Bourbon Windsor con capota cerrada y ficha de estadísticas en Pay 'N' Spray."
+          cap: "Cierre de capota y ficha oficial: sin localizador y $9,500 de registro."
         }
       ]
     },
@@ -388,20 +368,20 @@ window.GTA6_DATA = {
     {
       id: "tsunami-zorrusso",
       pinId: "zorrusso",
+      relatedPins: ["zorrusso", "pns-hamlet", "key-cloner"],
       cat: "coches",
-      badge: "Coche Blindado #3",
+      badge: "Coche Blindado",
       price: "$87,400 registro",
       title: "Granforma Tsunami Zorrusso",
-      subtitle: "Superdeportivo élite (Vel 8.6) con neumáticos 100% antibalas",
-      location: "Mansión en Palladia Lane · Peacock Estates (South Vice-Dale County)",
-      cover: "./assets/img/19_zorrusso_stats_registro.webp",
-      summary: "Uno de los superdeportivos más rápidos de todo Leonida. Sus neumáticos son totalmente inmunes a las balas, perfecto para huidas extremas sin pinchar jamás.",
-      specs: [
-        ["Tipo", "Superdeportivo de élite"],
-        ["Protección real", "Neumáticos 100% antibalas (ventanillas sí ceden)"],
-        ["Coste de registro", "$87,400 (Pay 'N' Spray Hamlet)"],
-        ["Herramienta recomendada", "Clonador de Llaves (Cap. 3) / Truco viaje rápido"],
-        ["Rating taller", "298 Off-road / 817 [A]"]
+      subtitle: "Superdeportivo élite (Vel 8.6) con neumáticos 100% antibalas.",
+      location: "Mansión en Palladia Lane · Peacock Estates",
+      cover: "./assets/img/18_zorrusso_interior_garaje.webp",
+      summary: "Oculto tras la puerta marrón del garaje privado de Gil en Peacock Estates. Ruedas indestructibles a tiros y rendimiento de superdeportivo.",
+      facts: [
+        { k: "Protección", v: "Neumáticos 100% antibalas" },
+        { k: "Registro", v: "$87,400 (Pay 'N' Spray Hamlet)" },
+        { k: "Herramienta", v: "Key Cloner (Cap. 3)" },
+        { k: "Zona", v: "Peacock Estates (Sur)" }
       ],
       stats: [
         { label: "Velocidad", val: 8.6 },
@@ -410,35 +390,43 @@ window.GTA6_DATA = {
         { label: "Todoterreno", val: 3.7 },
         { label: "Resistencia", val: 4.0 }
       ],
-      callout: "<strong>Dato comprobado en vídeo:</strong> sus <strong>ruedas son indestructibles a tiros</strong>, pero los cristales laterales sí acaban rompiéndose tras varios impactos. Además, lleva al menos <strong>$87,400</strong> para registrarlo.",
-      maps: [
-        { src: "./assets/img/14_zorrusso_mapa_regional.webp", cap: "Mapa regional de South Vice-Dale County: islas de Peacock Estates al este de Hamlet." },
-        { src: "./assets/img/15_zorrusso_mapa_exacto.webp", cap: "Mapa 3D exacto en español: penúltima mansión en el extremo sur de la isla este." }
+      tip: "<strong>Aclaración clave:</strong> sus <strong>neumáticos no pinchan jamás a tiros</strong>, aunque las ventanillas laterales sí acaban cediendo tras varios impactos. Lleva $87,400 preparados para registrarlo en Hamlet.",
+      carousel: [
+        { role: "🗺️ Mapa regional", img: "./assets/img/14_zorrusso_mapa_regional.webp", cap: "Islas de Peacock Estates en el sur de Vice-Dale, al este de Hamlet." },
+        { role: "📍 Mapa 3D exacto", img: "./assets/img/15_zorrusso_mapa_exacto.webp", cap: "Penúltima mansión del extremo sur en la isla este (Palladia Lane)." },
+        { role: "🚪 Verja de entrada", img: "./assets/img/16_zorrusso_entrada_mansion.webp", cap: "Fachada crema con torreón de dos arcos y verja negra que debes saltar." },
+        { role: "🔓 Puerta del garaje", img: "./assets/img/17_zorrusso_forzar_garaje.webp", cap: "Portón marrón del garaje en el lateral izquierdo (forzar con stick R)." },
+        { role: "🚗 Coche en el interior", img: "./assets/img/18_zorrusso_interior_garaje.webp", cap: "Granforma Tsunami Zorrusso azul aparcado junto a la mesa de billar." },
+        { role: "🔑 Clonador de llaves", img: "./assets/img/19_zorrusso_stats_registro.webp", cap: "Puerta del conductor con opción de forzar/clonar llave." }
       ],
       steps: [
         {
-          title: "Encuentra la mansión exacta en Palladia Lane",
-          text: "Cruza el puente hacia la isla este de Peacock Estates y baja casi hasta el extremo sur. Reconocerás la mansión de Gil (misión 'Safe Word') por su fachada crema, su torreón con dos arcos y su verja negra de barrotes entre pilares con faroles. Salta la verja.",
+          short: "Mapa",
+          title: "Cruza a la isla este de Peacock Estates",
+          text: "Dirígete al sur de Vice City (al este de Hamlet) y cruza el puente hacia las islas privadas de Peacock Estates. Sigue Palladia Lane casi hasta el extremo sur de la isla oriental.",
+          img: "./assets/img/15_zorrusso_mapa_exacto.webp",
+          cap: "Ubicación 3D exacta de la mansión en la isla este de Peacock Estates."
+        },
+        {
+          short: "Verja",
+          title: "Salta la verja negra de la mansión",
+          text: "Identifica la propiedad por su fachada color crema, su torreón mediterráneo con dos arcos y la verja negra entre columnas con faroles. Trepa por encima de la verja para entrar al patio.",
           img: "./assets/img/16_zorrusso_entrada_mansion.webp",
-          cap: "Verja exterior y fachada reconocible de la mansión en Peacock Estates."
+          cap: "Fachada exterior y verja de entrada de la mansión."
         },
         {
+          short: "Garaje",
           title: "Fuerza la puerta marrón del garaje",
-          text: "Ve hacia el portón de madera marrón a la izquierda del patio, agáchate y completa el giro con el stick derecho (R) para desbloquear el cierre y subir la puerta manualmente.",
+          text: "Acércate al portón marrón situado a la izquierda de la casa, agáchate y gira el stick derecho (R) hasta liberar el pestillo para levantar la puerta del garaje.",
           img: "./assets/img/17_zorrusso_forzar_garaje.webp",
-          cap: "Minijuego con el stick derecho para abrir el garaje privado."
+          cap: "Minijuego para desbloquear la puerta marrón del garaje."
         },
         {
-          title: "Saca el Tsunami Zorrusso y llévalo a Pay 'N' Spray Hamlet",
-          text: "Dentro verás el superdeportivo azul metálico junto a la mesa de billar. Usa el Clonador de Llaves si lo requiere (o el truco de viaje rápido con Jason y Lucía si salta localizador avanzado) y condúcelo al oeste hacia Pay 'N' Spray Hamlet.",
+          short: "Clonar y registrar",
+          title: "Usa el Clonador de Llaves y regístralo en Hamlet",
+          text: "Sube al superdeportivo azul (usa el Clonador de Llaves si está bloqueado y el truco de viaje rápido de Jason y Lucía si salta localizador avanzado) y condúcelo al Pay 'N' Spray de Hamlet para registrarlo por $87,400.",
           img: "./assets/img/18_zorrusso_interior_garaje.webp",
-          cap: "El Granforma Tsunami Zorrusso aparcado dentro del garaje de la mansión."
-        },
-        {
-          title: "Regístralo ($87,400) y aprovecha sus neumáticos antibalas",
-          text: "Paga los $87,400 en Pay 'N' Spray Hamlet para asegurarlo para siempre. En persecuciones policiales podrás cruzar cualquier barrera sin preocuparte jamás por un pinchazo.",
-          img: "./assets/img/20_zorrusso_prueba_ruedas.webp",
-          cap: "Prueba balística real: las ruedas resisten disparos directos a quemarropa sin desinflarse."
+          cap: "El Granforma Tsunami Zorrusso dentro del garaje de la mansión."
         }
       ]
     },
@@ -446,39 +434,58 @@ window.GTA6_DATA = {
     {
       id: "gunrunner-kamacho",
       pinId: "kamacho",
+      relatedPins: ["kamacho", "grx556", "crowex-balsero", "pns-balsero"],
       cat: "coches",
-      badge: "Coche Blindado #4",
+      badge: "Coche Blindado",
       price: "$6,700 registro",
       title: "Canis Gunrunner Kamacho",
-      subtitle: "Todoterreno táctico militarizado con camuflaje hexagonal y gran resistencia",
+      subtitle: "Todoterreno táctico 4x4 blindado con camuflaje hexagonal.",
       location: "Leonida Carrier Warehouse · Balsero (norte de VCIA)",
       cover: "./assets/img/24_kamacho_vehiculo_garaje.webp",
-      summary: "Escondido en la bahía sureste de la operación ilegal Leonida Carrier Warehouse. Ideal para pantanos, tiroteos intensos y huidas fuera de carretera por solo $6,700 de registro.",
-      specs: [
-        ["Tipo", "Todoterreno táctico 4x4 blindado"],
-        ["Protección real", "Chasis reforzado militar + gran tracción todoterreno"],
-        ["Coste de registro", "$6,700 (Pay 'N' Spray Balsero)"],
-        ["Botín extra en la nave", "Fusil GRX-556, reloj Crowex 'Midas' y caja fuerte"],
-        ["Actividad", "Robbery Opportunity (Balsero)"]
+      summary: "Vehículo militarizado dentro de la operación ilegal Leonida Carrier Warehouse. Ideal para tiroteos y terreno difícil por solo $6,700 de registro.",
+      facts: [
+        { k: "Protección", v: "Chasis 4x4 blindado militar" },
+        { k: "Registro / Venta", v: "$6,700 / ~$16,140" },
+        { k: "Actividad", v: "Robbery Opportunity" },
+        { k: "Botín extra", v: "GRX-556 + Reloj + Caja 9256" }
       ],
       stats: null,
-      callout: "<strong>Combo 4 en 1:</strong> antes de marcharte con el Kamacho, recoge los otros 3 objetos valiosos del mismo almacén: el fusil único <strong>GRX-556</strong>, el reloj <strong>Crowex Octane 'Midas'</strong> y la <strong>caja fuerte (código 9256)</strong>.",
-      maps: [
-        { src: "./assets/img/21_kamacho_mapa_regional.webp", cap: "Mapa regional: zona industrial de Balsero, justo al norte del aeropuerto internacional VCIA." },
-        { src: "./assets/img/22_kamacho_mapa_exacto.webp", cap: "Zoom exacto a nivel de calle: icono de Robbery Opportunity en Leonida Carrier Warehouse." }
+      tip: "<strong>Aprovecha la visita:</strong> en este mismo almacén también están el fusil único <strong>GRX-556</strong>, el reloj <strong>Crowex Octane 'Midas'</strong> y la <strong>caja fuerte (código 9256)</strong>.",
+      carousel: [
+        { role: "🗺️ Mapa regional", img: "./assets/img/21_kamacho_mapa_regional.webp", cap: "Zona industrial de Balsero, justo al norte de las pistas del aeropuerto VCIA." },
+        { role: "📍 Mapa exacto", img: "./assets/img/22_kamacho_mapa_exacto.webp", cap: "Marcador de oportunidad de robo en el Leonida Carrier Warehouse." },
+        { role: "🪜 Escalera exterior", img: "./assets/img/31_kamacho_escalera_exterior.webp", cap: "Escalera metálica en el muro blanco exterior para subir a la azotea." },
+        { role: "🚪 Escotilla del tejado", img: "./assets/img/23_kamacho_escotilla_tejado.webp", cap: "Escotilla blanca abierta en el tejado que da acceso a las oficinas." },
+        { role: "🚗 Bahía sureste", img: "./assets/img/24_kamacho_vehiculo_garaje.webp", cap: "El Canis Gunrunner Kamacho aparcado frente al portón abierto de salida." }
       ],
       steps: [
         {
-          title: "Sube por la escalera exterior e infíltrate por la escotilla",
-          text: "Rodea el muro exterior del Leonida Carrier Warehouse hasta encontrar la escalera metálica que sube al tejado. En la azotea verás una escotilla blanca abierta que te permite bajar a las oficinas superiores con ventaja sobre los guardias.",
-          img: "./assets/img/23_kamacho_escotilla_tejado.webp",
-          cap: "Escotilla abierta en el tejado del Leonida Carrier Warehouse."
+          short: "Mapa",
+          title: "Ve al Leonida Carrier Warehouse en Balsero",
+          text: "Conduce a la zona industrial de Balsero, justo al norte del Aeropuerto Internacional de Vice City (VCIA). En el mapa aparecerá el icono amarillo de oportunidad de robo ('There were gunshots coming from this warehouse').",
+          img: "./assets/img/22_kamacho_mapa_exacto.webp",
+          cap: "Ubicación exacta del Leonida Carrier Warehouse en Balsero."
         },
         {
-          title: "Despeja el almacén y baja a la bahía sureste",
-          text: "Elimina a los traficantes armados (aprovecha para saquear el GRX-556 en la planta baja y el reloj + caja fuerte en el despacho superior) y dirígete al muelle de carga del lado sureste para salir con el Kamacho hacia el Pay 'N' Spray de Balsero.",
+          short: "Escalera",
+          title: "Sube a la azotea por la escalera exterior",
+          text: "Rodea el lateral de la nave blanca evitando el patio principal hasta encontrar la escalera metálica con jaula de seguridad pegada a la pared y sube al tejado.",
+          img: "./assets/img/31_kamacho_escalera_exterior.webp",
+          cap: "Escalera lateral exterior hacia el tejado del almacén."
+        },
+        {
+          short: "Escotilla",
+          title: "Entra por la escotilla abierta del tejado",
+          text: "Cruza la azotea hasta la escotilla blanca abierta con escalerilla interior. Al bajar caerás directamente en la zona de oficinas con ventaja sobre los traficantes armados.",
+          img: "./assets/img/23_kamacho_escotilla_tejado.webp",
+          cap: "Escotilla abierta en el techo del almacén."
+        },
+        {
+          short: "Vehículo",
+          title: "Despeja la nave y saca el Kamacho por el portón sureste",
+          text: "Elimina a los guardias de la planta baja (recoge el GRX-556 y el botín superior si quieres) y ve a la bahía sureste. Sube al Canis Gunrunner Kamacho, sal por el portón abierto y regístralo en Pay 'N' Spray Balsero por $6,700.",
           img: "./assets/img/24_kamacho_vehiculo_garaje.webp",
-          cap: "El Canis Gunrunner Kamacho estacionado frente al portón abierto de la bahía sureste."
+          cap: "El Canis Gunrunner Kamacho listo para escapar por el muelle sureste."
         }
       ]
     },
@@ -486,57 +493,66 @@ window.GTA6_DATA = {
     {
       id: "armas-unicas-operaciones",
       pinId: "grx556",
+      relatedPins: ["grx556", "crowex-balsero", "san4san-k17", "safe-sound4sound"],
       cat: "armas",
-      badge: "Armas Únicas y Botín",
+      badge: "Armas y Botín",
       price: "Gratis en Operaciones",
       title: "Armas Únicas y Cajas Fuertes (GRX-556 + San4San K17)",
-      subtitle: "Dos armas exclusivas, un reloj de lujo y dos cajas fuertes en los mismos recintos",
-      location: "Balsero (Leonida Carrier Warehouse) y Stockyard (Sound4Sound Studio)",
+      subtitle: "Dos armas exclusivas, reloj Crowex 'Midas' y dos cajas fuertes en Balsero y Stockyard.",
+      location: "Leonida Carrier Warehouse (Balsero) y Sound4Sound (Stockyard)",
       cover: "./assets/img/30_san4san_k17_pistola.webp",
-      summary: "Ya que vas a asaltar Sound4Sound Studio y Leonida Carrier Warehouse a por los coches blindados, llévate también sus dos armas exclusivas y todo el botín de alto valor.",
-      specs: [
-        ["Arma Única #1", "Fusil GRX-556 (camuflaje verde táctico)"],
-        ["Arma Única #2", "Pistola San4San K17 (camuflaje urbano)"],
-        ["Reloj coleccionable", "Crowex Octane 'Midas' (oficina Balsero)"],
-        ["Caja fuerte Balsero", "Código en nota del despacho: 9256"],
-        ["Caja fuerte Stockyard", "Apertura directa con dial (sin código)"]
+      summary: "Recoge el fusil único GRX-556, la pistola San4San K17, el reloj Crowex Octane 'Midas' y el dinero de ambas cajas fuertes en las mismas incursiones.",
+      facts: [
+        { k: "Fusil único", v: "GRX-556 (Balsero)" },
+        { k: "Pistola única", v: "San4San K17 (Stockyard)" },
+        { k: "Código Balsero", v: "9256 (Nota en oficina)" },
+        { k: "Caja Stockyard", v: "Dial directo (sin código)" }
       ],
       stats: null,
-      callout: "<strong>Nota sobre códigos:</strong> en el despacho de Balsero lee siempre la nota sobre el escritorio para guardar el código en tu apartado <em>Notes</em> (en nuestra captura verificada es <strong>9256</strong>).",
-      maps: [
-        { src: "./assets/img/22_kamacho_mapa_exacto.webp", cap: "Balsero (Leonida Carrier Warehouse): ubicación del GRX-556, reloj Crowex y caja fuerte." },
-        { src: "./assets/img/09_windsor_mapa_exacto.webp", cap: "Stockyard (Sound4Sound Studio): ubicación de la pistola San4San K17 y la caja fuerte." }
+      tip: "<strong>Atención al código:</strong> lee siempre la nota sobre el escritorio del despacho de Balsero para que el juego registre el código <strong>9256</strong> en tu sección <em>Notes</em>.",
+      carousel: [
+        { role: "📍 Almacén Balsero", img: "./assets/img/22_kamacho_mapa_exacto.webp", cap: "Ubicación del Leonida Carrier Warehouse (GRX-556, reloj y caja fuerte)." },
+        { role: "🔫 Fusil GRX-556", img: "./assets/img/25_grx556_caja_arma.webp", cap: "Recogida del fusil táctico GRX-556 en la planta baja del almacén." },
+        { role: "⌚ Reloj Crowex 'Midas'", img: "./assets/img/26_crowex_midas_reloj.webp", cap: "Escritorio iluminado en la oficina superior con el reloj de lujo." },
+        { role: "🔐 Código y caja fuerte", img: "./assets/img/28_balsero_caja_fuerte.webp", cap: "Caja fuerte negra en la sala verde contigua (código 9256)." },
+        { role: "🔫 Pistola San4San K17", img: "./assets/img/30_san4san_k17_pistola.webp", cap: "Maletín negro junto a la caja de EXPLOSIVES en Sound4Sound Studio." },
+        { role: "🔐 Caja Sound4Sound", img: "./assets/img/29_sound4sound_caja_fuerte.webp", cap: "Caja fuerte dentro de la cabina de grabación iluminada en violeta." }
       ],
       steps: [
         {
-          title: "Fusil GRX-556 (Planta baja de Leonida Carrier Warehouse)",
-          text: "Al despejar la planta baja del almacén en Balsero, busca una mesa metálica de trabajo con un maletín rígido negro abierto cerca de las estanterías: dentro te espera el fusil único GRX-556.",
+          short: "GRX-556",
+          title: "Recoge el fusil único GRX-556 en Balsero",
+          text: "Dentro de la planta baja del Leonida Carrier Warehouse, busca el maletín rígido de armamento junto a las estanterías metálicas para equipar el fusil único GRX-556 con camuflaje táctico.",
           img: "./assets/img/25_grx556_caja_arma.webp",
-          cap: "Maletín rígido negro con el fusil único GRX-556."
+          cap: "Ubicación exacta del fusil único GRX-556."
         },
         {
-          title: "Reloj Crowex Octane 'Midas' y código de la caja fuerte",
-          text: "Sube a la oficina superior con el ventilador de pie y la silla roja. Sobre el escritorio iluminado por la lámpara verás el estuche verde del reloj Crowex Octane 'Midas'; en la misma zona encontrarás la nota con el código de la caja fuerte (9256).",
-          img: "./assets/img/26_crowex_midas_reloj.webp",
-          cap: "Estuche del reloj Crowex Octane 'Midas' sobre el escritorio de la oficina."
+          short: "Reloj y código",
+          title: "Toma el reloj Crowex 'Midas' y apunta el código 9256",
+          text: "En el despacho superior (el de la silla roja y el ventilador de pie), recoge el reloj de lujo sobre el escritorio iluminado y revisa la nota de la oficina para guardar el código de la caja fuerte: 9256.",
+          img: "./assets/img/27_balsero_codigo_caja.webp",
+          cap: "Notificación en pantalla confirmando el código 9256 en la oficina."
         },
         {
-          title: "Caja fuerte del almacén de Balsero (código 9256)",
-          text: "Pasa a la habitación contigua y busca la gran caja fuerte negra en la esquina junto a la taquilla metálica verde. Introduce el código guardado en tus notas para vaciar el efectivo.",
+          short: "Caja Balsero",
+          title: "Abre la caja fuerte de la oficina verde (9256)",
+          text: "Cruza a la sala contigua de paredes verdes y localiza la gran caja fuerte negra pegada a la taquilla metálica. Introduce 9256 para vaciar los fajos de billetes.",
           img: "./assets/img/28_balsero_caja_fuerte.webp",
-          cap: "Caja fuerte de Leonida Carrier Warehouse con la nota 9256 activa abajo a la derecha."
+          cap: "Caja fuerte del almacén de Balsero abierta con el código 9256."
         },
         {
-          title: "Pistola única San4San K17 (Sound4Sound Studio, Stockyard)",
-          text: "En el estudio de grabación de Stockyard, entra al cuarto trasero de almacenamiento (donde hay teclados musicales y racks de sonido). Junto a la caja blanca con letras rojas 'EXPLOSIVES' verás un maletín negro sobre un baúl con la pistola exclusiva SAN4SAN K17.",
+          short: "San4San K17",
+          title: "Recoge la pistola San4San K17 en Sound4Sound Studio",
+          text: "Ya en Sound4Sound Studio (Stockyard), entra en el cuarto trasero de almacén con teclados musicales y mesas de mezclas. Justo al lado de la caja blanca marcada como 'EXPLOSIVES' está el maletín con la pistola SAN4SAN K17.",
           img: "./assets/img/30_san4san_k17_pistola.webp",
-          cap: "Recogida exacta de la pistola San4San K17 junto a la caja de EXPLOSIVES."
+          cap: "Pistola exclusiva San4San K17 junto a la caja de EXPLOSIVES."
         },
         {
-          title: "Caja fuerte de Sound4Sound Studio (cabina de grabación)",
-          text: "En la sala de grabación con luz violeta, acércate a la caja fuerte sobre la estantería naranja de la pared. No requiere código: usa el dial con el stick derecho (R) para abrirla al instante.",
+          short: "Caja Stockyard",
+          title: "Fuerza la caja fuerte de la cabina de grabación",
+          text: "En la sala de grabación con iluminación violeta, acércate a la caja fuerte sobre el mueble de la pared. No requiere código: usa el dial con el stick derecho (R) para abrirla.",
           img: "./assets/img/29_sound4sound_caja_fuerte.webp",
-          cap: "Apertura de la caja fuerte dentro de la cabina de grabación de Sound4Sound."
+          cap: "Apertura directa de la caja fuerte de Sound4Sound Studio."
         }
       ]
     },
@@ -544,45 +560,49 @@ window.GTA6_DATA = {
     {
       id: "mecanicas-robo-registro",
       pinId: "key-cloner",
+      relatedPins: ["key-cloner", "pns-ambrosia", "pns-stockyard", "pns-balsero", "pns-hamlet"],
       cat: "mecanicas",
       badge: "Guía Esencial",
       price: "Capítulo 2 y 3",
-      title: "WAiNK, Clonador de Llaves y Truco contra Localizadores",
-      subtitle: "Todo lo que debes saber para robar, transportar sin policía y registrar coches especiales",
+      title: "WAiNK, Clonador de Llaves y Localizadores",
+      subtitle: "Cómo escanear vehículos, desbloquear key_cloner_v1.6.9 y registrar coches sin policía.",
       location: "Talleres Pay 'N' Spray + Hathaway Apartments (Ocean Beach)",
       cover: "./assets/img/12_windsor_menu_toldo_ficha.webp",
-      summary: "En GTA 6 ya no basta con romper una ventanilla: aprende a escanear coches con WAiNK, desbloquear key_cloner_v1.6.9 y usar el truco de viaje rápido de Jason y Lucía.",
-      specs: [
-        ["Escáner de coches", "App WAiNK (mantén Arriba + R1/RB)"],
-        ["Clonador de llaves", "Misión Cap. 3 'Clonin' Keys, Makin' Gs' (Randy)"],
-        ["Sin localizador", "Registro con Moses (Cap. 2) o Pay 'N' Spray"],
-        ["Localizador estándar", "Registro en Pay 'N' Spray (Cap. 3+)"],
-        ["Localizador avanzado", "Requiere velocidad o truco Jason + Lucía"]
+      summary: "Domina el nuevo sistema de robo de GTA 6: escaneo con WAiNK, niveles de localizador y el truco de transporte seguro con Jason y Lucía.",
+      facts: [
+        { k: "Escáner", v: "App WAiNK (Arriba + R1/RB)" },
+        { k: "Clonador", v: "Misión Cap. 3 (Randy)" },
+        { k: "Registro fácil", v: "Moses / Pay 'N' Spray" },
+        { k: "Regla de oro", v: "No alterar ruedas/cristales" }
       ],
       stats: null,
-      callout: "<strong>Regla de oro del blindaje:</strong> una vez registrado tu coche blindado, <strong>NO cambies los neumáticos ni las ventanillas</strong> en modificaciones estéticas del taller, ya que puede sobrescribir el blindaje especial de fábrica.",
-      maps: [
-        { src: "./assets/img/08_windsor_mapa_regional.webp", cap: "Vice-Dale County: Ocean Beach al este (misión Key Cloner) y talleres Pay 'N' Spray." },
-        { src: "./assets/img/14_zorrusso_mapa_regional.webp", cap: "Zona sur: Pay 'N' Spray de Hamlet justo al lado de Peacock Estates." }
+      tip: "<strong>Regla de oro del blindaje:</strong> después de registrar un coche blindado, <strong>NO modifiques sus ventanillas ni neumáticos</strong> en los talleres para no sobrescribir la protección de fábrica.",
+      carousel: [
+        { role: "📱 Ficha WAiNK", img: "./assets/img/12_windsor_menu_toldo_ficha.webp", cap: "Datos clave al escanear: acceso sin llave, localizador, venta y registro." },
+        { role: "🔑 Clonador de llaves", img: "./assets/img/19_zorrusso_stats_registro.webp", cap: "Desbloqueo silencioso en superdeportivos sin activar alarmas." },
+        { role: "🗺️ Talleres Vice City", img: "./assets/img/08_windsor_mapa_regional.webp", cap: "Ocean Beach al este (misión de Randy) y Pay 'N' Spray en Stockyard." }
       ],
       steps: [
         {
-          title: "1. Escanea siempre con WAiNK antes de robar",
-          text: "Saca el teléfono y usa WAiNK (mantén Arriba en la cruceta y luego R1/RB) apuntando al vehículo para comprobar al instante si es 'Sin llave', qué tipo de localizador lleva, su valor de venta y cuánto cuesta registrarlo.",
+          short: "WAiNK",
+          title: "Escanea siempre cada coche con WAiNK",
+          text: "Mantén pulsado Arriba en la cruceta y después R1/RB para analizar el coche antes de tocarlo. Verás al instante si es 'Sin llave', el nivel de localizador (Ninguno, Estándar o Avanzado), su valor de venta y el coste exacto de registro.",
           img: "./assets/img/12_windsor_menu_toldo_ficha.webp",
-          cap: "Ejemplo real de ficha del vehículo mostrando acceso, seguridad, localizador y costes."
+          cap: "Ficha de vehículo verificando acceso, localizador y coste de registro."
         },
         {
-          title: "2. Desbloquea el Clonador de Llaves en el Capítulo 3",
-          text: "Completa las misiones previas (Dealer's Choice, Meet the Heders, Car Service y Crosstown Traffic) hasta recibir la llamada de Randy para 'Clonin' Keys, Makin' Gs' en el garaje de Hathaway Apartments (Ocean Beach). Así recibirás key_cloner_v1.6.9 en tu móvil.",
-          img: "./assets/img/18_zorrusso_interior_garaje.webp",
-          cap: "El Key Cloner es esencial para abrir superdeportivos cerrados sin disparar la alarma."
-        },
-        {
-          title: "3. Truco de transporte seguro contra localizadores avanzados",
-          text: "Si robas un coche de lujo con localizador avanzado (rojo), sube con ambos personajes, dile a tu compañero 'Esperar en el coche' en el asiento del conductor, cambia al otro personaje, usa Ryde Me para hacer viaje rápido a un Pay 'N' Spray y ordénale 'Conducir hasta aquí'. Llegará sin activar alertas policiales.",
+          short: "Key Cloner",
+          title: "Desbloquea el Clonador de Llaves en el Capítulo 3",
+          text: "Completa las misiones Dealer's Choice, Meet the Heders, Car Service y Crosstown Traffic hasta recibir la llamada de Randy para 'Clonin' Keys, Makin' Gs' en Hathaway Apartments Garage (Ocean Beach). Instalará key_cloner_v1.6.9 en tu móvil.",
           img: "./assets/img/19_zorrusso_stats_registro.webp",
-          cap: "Registro definitivo en Pay 'N' Spray para guardar el vehículo en tu garaje."
+          cap: "Uso del Clonador de Llaves junto a la puerta del superdeportivo."
+        },
+        {
+          short: "Localizadores",
+          title: "Truco de transporte seguro con Jason y Lucía",
+          text: "Si un coche de lujo tiene localizador avanzado (rojo), sube con ambos personajes, dile a tu compañero 'Esperar en el coche' en el volante, cambia al otro personaje, usa Ryde Me para hacer viaje rápido a un Pay 'N' Spray y ordénale 'Conducir hasta aquí'. Llegará sin alertar a la policía.",
+          img: "./assets/img/18_zorrusso_interior_garaje.webp",
+          cap: "Lleva tus vehículos especiales al Pay 'N' Spray más cercano para asegurarlos."
         }
       ]
     }

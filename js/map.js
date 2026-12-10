@@ -1,7 +1,8 @@
 /* =========================================================
-   GTASixGuias — Mapa Live Ultra-HD Multi-Zoom (Leaflet Tiles)
-   Teselas 1024px (Zoom 0..5 nativo -> nitidez 1:1 hasta Zoom 7)
-   con conmutador Día/Noche y atribución Open GTA 6 Map (CC BY 4.0)
+   GTASixGuias v2.0 — Motor Dual de Mapa Ultra-HD (Leaflet)
+   1) Mapa en Popup dentro de cada guía (zoom exacto al edificio)
+   2) Mapa completo de Leonida (pestaña "Mapa de Leonida")
+   Teselas 1024px multi-zoom: Open GTA 6 Map (CC BY 4.0)
    ========================================================= */
 
 window.GTA6_MAP = (function () {
@@ -9,19 +10,25 @@ window.GTA6_MAP = (function () {
   const CFG = DATA.map;
   const B = CFG.bounds;
 
-  let map = null;
-  let tileLayer = null;
-  let pinLayer = null;
-  let zoneLayer = null;
-  let markersById = {};
-  let activeCats = new Set(Object.keys(DATA.categories));
-  let searchQuery = "";
   let currentStyle = CFG.defaultStyle || "night";
-  let showZones = true;
-  let coordMode = false;
-  let selectedPinId = null;
 
-  // En Leaflet L.CRS.Simple con las teselas de Open GTA 6 Map: lat = -y, lng = x
+  // Instancia 1: Mapa del Popup (dentro de cada guía)
+  let popupMap = null;
+  let popupTile = null;
+  let popupPinsLayer = null;
+  let popupFocusPin = null;
+
+  // Instancia 2: Mapa completo de Leonida
+  let fullMap = null;
+  let fullTile = null;
+  let fullPinsLayer = null;
+  let fullZonesLayer = null;
+  let fullMarkers = {};
+  let fullActiveCats = new Set(Object.keys(DATA.categories));
+  let fullSearch = "";
+  let fullCoordMode = false;
+  let fullSelectedPin = null;
+
   function toLatLng(x, y) {
     return [-y, x];
   }
@@ -38,9 +45,8 @@ window.GTA6_MAP = (function () {
     return L.latLngBounds(toLatLng(B.minX, B.maxY), toLatLng(B.maxX, B.minY));
   }
 
-  function buildTileLayer(styleName) {
-    const base = CFG.tileBase;
-    return L.tileLayer(`${base}/tiles/${styleName}/{z}/{z},{y},{x}.webp`, {
+  function makeTileLayer(styleName) {
+    return L.tileLayer(`${CFG.tileBase}/tiles/${styleName}/{z}/{z},{y},{x}.webp`, {
       tileSize: 256,
       minZoom: CFG.minZoom,
       minNativeZoom: 0,
@@ -51,322 +57,300 @@ window.GTA6_MAP = (function () {
       keepBuffer: 4,
       updateWhenIdle: false,
       attribution:
-        'Mapa Ultra-HD: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0)'
+        '<a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0)'
     });
   }
 
-  function applyStyle(styleName) {
-    if (!CFG.styles[styleName] || !map) return;
-    currentStyle = styleName;
-    if (tileLayer) map.removeLayer(tileLayer);
-    tileLayer = buildTileLayer(styleName).addTo(map);
-
-    const mapEl = document.getElementById("leonida-map");
-    if (mapEl) mapEl.style.background = CFG.styles[styleName].bg;
-
-    const btn = document.getElementById("btn-map-style");
-    if (btn) {
-      const next = currentStyle === "night" ? "day" : "night";
-      btn.textContent = CFG.styles[next].label;
-      btn.title = `Cambiar a mapa ${next === "day" ? "de Día" : "de Noche"}`;
-    }
+  function makePinIcon(pin, isMain = false) {
+    const cat = DATA.categories[pin.cat];
+    const done = window.GTA6_APP && window.GTA6_APP.isDone(pin.id);
+    const scale = isMain ? "transform:rotate(-45deg) scale(1.18);" : "";
+    return L.divIcon({
+      className: "custom-pin-wrap",
+      html: `<div class="custom-pin ${done ? "pin-done" : ""}" style="background:${cat.color};${scale}"><span>${done ? "✓" : cat.icon}</span></div>`,
+      iconSize: [30, 30],
+      iconAnchor: [15, 30],
+      popupAnchor: [0, -28]
+    });
   }
 
-  function updateZoomHud() {
-    const hud = document.getElementById("zoom-hud");
-    if (!hud || !map) return;
-    const z = map.getZoom();
+  function syncStyleButtons() {
+    const next = currentStyle === "night" ? "day" : "night";
+    const label = CFG.styles[next].label;
+    ["btn-popup-style", "btn-full-style"].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.textContent = label;
+    });
+    ["popup-map", "full-leonida-map"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.style.background = CFG.styles[currentStyle].bg;
+    });
+  }
+
+  function toggleStyle() {
+    currentStyle = currentStyle === "night" ? "day" : "night";
+    if (popupMap && popupTile) {
+      popupMap.removeLayer(popupTile);
+      popupTile = makeTileLayer(currentStyle).addTo(popupMap);
+    }
+    if (fullMap && fullTile) {
+      fullMap.removeLayer(fullTile);
+      fullTile = makeTileLayer(currentStyle).addTo(fullMap);
+    }
+    syncStyleButtons();
+  }
+
+  function updateHud(mapInstance, hudId) {
+    const hud = document.getElementById(hudId);
+    if (!hud || !mapInstance) return;
+    const z = mapInstance.getZoom();
     const mult = Math.round(Math.pow(2, z + 1) * 10) / 10;
     const tier = z >= 5 ? "Ultra-HD Edificios" : z >= 3 ? "HD Calles" : "Vista Regional";
     hud.textContent = `Zoom ${z.toFixed(1)} (${mult}×) · ${tier}`;
-
-    // Ocultar automáticamente etiquetas grandes de distrito al acercar a edificios (zoom >= 4.5)
-    if (zoneLayer) {
-      const shouldShow = showZones && z < 4.5;
-      if (shouldShow && !map.hasLayer(zoneLayer)) map.addLayer(zoneLayer);
-      if (!shouldShow && map.hasLayer(zoneLayer)) map.removeLayer(zoneLayer);
-    }
   }
 
-  function init() {
-    const el = document.getElementById("leonida-map");
+  /* ==================== POPUP MAP (INSIDE GUIDE) ==================== */
+  function ensurePopupMap() {
+    if (popupMap) return;
+    const el = document.getElementById("popup-map");
     if (!el || typeof L === "undefined") return;
 
-    const leonidaBounds = getLeonidaBounds();
-    const panBounds = leonidaBounds.pad(0.25);
-
-    map = L.map(el, {
+    popupMap = L.map(el, {
       crs: L.CRS.Simple,
       minZoom: CFG.minZoom,
       maxZoom: CFG.maxZoom,
       zoomSnap: 0.5,
       zoomDelta: 0.5,
-      wheelPxPerZoomLevel: 90,
-      maxBounds: panBounds,
+      maxBounds: getLeonidaBounds().pad(0.25),
       maxBoundsViscosity: 0.85,
       attributionControl: true
     });
 
-    applyStyle(currentStyle);
-    map.fitBounds(leonidaBounds, { padding: [10, 10] });
-
-    zoneLayer = L.layerGroup().addTo(map);
-    pinLayer = L.layerGroup().addTo(map);
-
-    renderZones();
-    renderFilters();
-    renderPins();
-    bindControls();
-    updateZoomHud();
-
-    map.on("zoomend", updateZoomHud);
-
-    map.on("click", (e) => {
-      if (!coordMode) return;
-      const px = Math.round(e.latlng.lng * 100) / 100;
-      const py = Math.round(-e.latlng.lat * 100) / 100;
-      const toast = document.getElementById("coord-toast");
-      if (toast) {
-        toast.textContent = `Coordenadas exactas → x: ${px}, y: ${py} (Zoom ${map.getZoom().toFixed(1)})`;
-        toast.classList.add("show");
-      }
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(`x: ${px}, y: ${py}`).catch(() => {});
-      }
-    });
+    popupTile = makeTileLayer(currentStyle).addTo(popupMap);
+    popupPinsLayer = L.layerGroup().addTo(popupMap);
+    popupMap.on("zoomend", () => updateHud(popupMap, "popup-zoom-hud"));
+    syncStyleButtons();
   }
 
-  function renderZones() {
-    zoneLayer.clearLayers();
+  function showGuideOnPopupMap(guide) {
+    ensurePopupMap();
+    if (!popupMap) return;
+
+    popupPinsLayer.clearLayers();
+    const pinIds = Array.isArray(guide.relatedPins) && guide.relatedPins.length
+      ? guide.relatedPins
+      : guide.pinId ? [guide.pinId] : [];
+
+    const mainPin = DATA.pins.find((p) => p.id === guide.pinId) || DATA.pins.find((p) => p.id === pinIds[0]);
+    popupFocusPin = mainPin || null;
+
+    pinIds.forEach((pid) => {
+      const pin = DATA.pins.find((p) => p.id === pid);
+      if (!pin) return;
+      const isMain = mainPin && pin.id === mainPin.id;
+      const m = L.marker(toLatLng(pin.x, pin.y), { icon: makePinIcon(pin, isMain) })
+        .addTo(popupPinsLayer)
+        .bindTooltip(`<strong>${escAttr(pin.name)}</strong><br>${escAttr(pin.zone)}`, { direction: "top", offset: [0, -28] });
+      if (isMain) {
+        m.on("click", () => popupMap.flyTo(toLatLng(pin.x, pin.y), CFG.maxZoom, { duration: 0.6 }));
+      }
+    });
+
+    setTimeout(() => {
+      popupMap.invalidateSize();
+      if (mainPin) {
+        popupMap.setView(toLatLng(mainPin.x, mainPin.y), CFG.focusZoom, { animate: false });
+      } else {
+        popupMap.fitBounds(getLeonidaBounds());
+      }
+      updateHud(popupMap, "popup-zoom-hud");
+    }, 80);
+  }
+
+  function zoomPopupMax() {
+    if (!popupMap || !popupFocusPin) return;
+    popupMap.flyTo(toLatLng(popupFocusPin.x, popupFocusPin.y), CFG.maxZoom, { duration: 0.65 });
+  }
+
+  /* ==================== FULL LEONIDA MAP VIEW ==================== */
+  function ensureFullMap() {
+    if (fullMap) {
+      setTimeout(() => fullMap.invalidateSize(), 60);
+      return;
+    }
+    const el = document.getElementById("full-leonida-map");
+    if (!el || typeof L === "undefined") return;
+
+    const lb = getLeonidaBounds();
+    fullMap = L.map(el, {
+      crs: L.CRS.Simple,
+      minZoom: CFG.minZoom,
+      maxZoom: CFG.maxZoom,
+      zoomSnap: 0.5,
+      zoomDelta: 0.5,
+      maxBounds: lb.pad(0.25),
+      maxBoundsViscosity: 0.85,
+      attributionControl: true
+    });
+
+    fullTile = makeTileLayer(currentStyle).addTo(fullMap);
+    fullZonesLayer = L.layerGroup().addTo(fullMap);
+    fullPinsLayer = L.layerGroup().addTo(fullMap);
+    fullMap.fitBounds(lb, { padding: [12, 12] });
+
     DATA.zones.forEach((z) => {
       const icon = L.divIcon({
         className: "zone-label-div",
         html: `<div class="zone-label-pill">${escAttr(z.name)}</div>`,
         iconSize: [0, 0]
       });
-      L.marker(toLatLng(z.x, z.y), { icon, interactive: false }).addTo(zoneLayer);
+      L.marker(toLatLng(z.x, z.y), { icon, interactive: false }).addTo(fullZonesLayer);
     });
+
+    fullMap.on("zoomend", () => {
+      updateHud(fullMap, "full-zoom-hud");
+      const show = fullMap.getZoom() < 4.5;
+      if (show && !fullMap.hasLayer(fullZonesLayer)) fullMap.addLayer(fullZonesLayer);
+      if (!show && fullMap.hasLayer(fullZonesLayer)) fullMap.removeLayer(fullZonesLayer);
+    });
+
+    fullMap.on("click", (e) => {
+      if (!fullCoordMode) return;
+      const px = Math.round(e.latlng.lng * 100) / 100;
+      const py = Math.round(-e.latlng.lat * 100) / 100;
+      const toast = document.getElementById("full-coord-toast");
+      if (toast) {
+        toast.textContent = `x: ${px}, y: ${py} (Zoom ${fullMap.getZoom().toFixed(1)})`;
+        toast.classList.add("show");
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(`x: ${px}, y: ${py}`).catch(() => {});
+    });
+
+    renderFullFilters();
+    renderFullPins();
+    syncStyleButtons();
+    updateHud(fullMap, "full-zoom-hud");
+    setTimeout(() => fullMap.invalidateSize(), 80);
   }
 
-  function renderFilters() {
-    const box = document.getElementById("map-filters");
+  function renderFullFilters() {
+    const box = document.getElementById("fullmap-filters");
     if (!box) return;
     box.innerHTML = Object.entries(DATA.categories)
-      .map(([key, cfg]) => {
-        const count = DATA.pins.filter((p) => p.cat === key).length;
-        return `
-          <button type="button" class="filter-chip active" data-cat="${key}">
-            <span class="dot" style="background:${cfg.color}"></span>
-            <span>${cfg.icon} ${cfg.label} (${count})</span>
-          </button>
-        `;
-      })
+      .map(([k, cfg]) => `<button type="button" class="pill active" data-fcat="${k}">${cfg.icon} ${cfg.label}</button>`)
       .join("");
 
-    box.querySelectorAll(".filter-chip").forEach((btn) => {
+    box.querySelectorAll("button").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const cat = btn.dataset.cat;
-        if (activeCats.has(cat)) {
-          activeCats.delete(cat);
+        const c = btn.dataset.fcat;
+        if (fullActiveCats.has(c)) {
+          fullActiveCats.delete(c);
           btn.classList.remove("active");
         } else {
-          activeCats.add(cat);
+          fullActiveCats.add(c);
           btn.classList.add("active");
         }
-        renderPins();
+        renderFullPins();
       });
     });
   }
 
-  function isPinVisible(pin) {
-    if (!activeCats.has(pin.cat)) return false;
-    if (!searchQuery) return true;
-    const q = searchQuery.toLowerCase();
-    return (
-      pin.name.toLowerCase().includes(q) ||
-      pin.zone.toLowerCase().includes(q) ||
-      pin.shortDesc.toLowerCase().includes(q)
-    );
-  }
+  function renderFullPins() {
+    if (!fullPinsLayer) return;
+    fullPinsLayer.clearLayers();
+    fullMarkers = {};
 
-  function buildPopupHtml(pin) {
-    const cat = DATA.categories[pin.cat];
-    const done = window.GTA6_APP && window.GTA6_APP.isDone(pin.id);
-    return `
-      <div class="popup-card">
-        <img src="${escAttr(pin.thumb)}" alt="${escAttr(pin.name)}" data-lb-src="${escAttr(pin.thumb)}" data-lb-cap="${escAttr(pin.name)}">
-        <div class="popup-body">
-          <div class="popup-cat" style="color:${cat.color}">${cat.icon} ${cat.label} · ${escAttr(pin.price)}</div>
-          <h4 class="popup-title">${escAttr(pin.name)}</h4>
-          <div class="popup-zone">📍 ${escAttr(pin.zone)}</div>
-          <p class="popup-desc">${escAttr(pin.shortDesc)}</p>
-          <div class="popup-actions">
-            <button type="button" class="btn btn-primary btn-sm" onclick="window.GTA6_APP.openGuide('${escAttr(pin.guideId)}')">📖 Ver guía paso a paso</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-lb-src="${escAttr(pin.map3d)}" data-lb-cap="${escAttr(pin.map3dCap)}">🗺️ Mapa 3D HD</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="window.GTA6_MAP.zoomMax('${escAttr(pin.id)}')">🔍 Zoom Máx (7×)</button>
-            ${pin.trackable ? `<button type="button" class="btn btn-secondary btn-sm" onclick="window.GTA6_APP.toggleDone('${escAttr(pin.id)}')">${done ? "✅ Conseguido" : "☐ Marcar"}</button>` : ""}
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderPins() {
-    if (!pinLayer) return;
-    pinLayer.clearLayers();
-    markersById = {};
-
-    const listEl = document.getElementById("map-pin-list");
-    const visiblePins = DATA.pins.filter(isPinVisible);
-
-    visiblePins.forEach((pin) => {
-      const cat = DATA.categories[pin.cat];
-      const done = window.GTA6_APP && window.GTA6_APP.isDone(pin.id);
-      const icon = L.divIcon({
-        className: "custom-pin-wrap",
-        html: `<div class="custom-pin ${done ? "pin-done" : ""}" style="background:${cat.color}"><span>${done ? "✓" : cat.icon}</span></div>`,
-        iconSize: [32, 32],
-        iconAnchor: [16, 32],
-        popupAnchor: [0, -30]
-      });
-
-      const marker = L.marker(toLatLng(pin.x, pin.y), { icon })
-        .addTo(pinLayer)
-        .bindPopup(() => buildPopupHtml(pin), { maxWidth: 315 });
-
-      marker.on("click", () => {
-        selectedPinId = pin.id;
-        highlightSidebarItem(pin.id);
-      });
-
-      markersById[pin.id] = marker;
+    const visible = DATA.pins.filter((p) => {
+      if (!fullActiveCats.has(p.cat)) return false;
+      if (!fullSearch) return true;
+      const q = fullSearch.toLowerCase();
+      return p.name.toLowerCase().includes(q) || p.zone.toLowerCase().includes(q);
     });
 
+    visible.forEach((pin) => {
+      const m = L.marker(toLatLng(pin.x, pin.y), { icon: makePinIcon(pin, false) })
+        .addTo(fullPinsLayer)
+        .bindPopup(
+          `<div class="mini-popup">
+            <img src="${escAttr(pin.thumb)}" alt="${escAttr(pin.name)}">
+            <div class="mini-popup-body">
+              <h4>${escAttr(pin.name)}</h4>
+              <p>📍 ${escAttr(pin.zone)}</p>
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.GTA6_APP.openGuide('${escAttr(pin.guideId)}')">Abrir paso a paso →</button>
+            </div>
+          </div>`,
+          { maxWidth: 280 }
+        );
+      fullMarkers[pin.id] = m;
+    });
+
+    const listEl = document.getElementById("fullmap-list");
     if (listEl) {
-      if (!visiblePins.length) {
-        listEl.innerHTML = `<div style="padding:14px;color:var(--muted);font-size:0.85rem;">No hay marcadores que coincidan con tu filtro.</div>`;
-        return;
-      }
-      listEl.innerHTML = visiblePins
-        .map((pin) => {
-          const cat = DATA.categories[pin.cat];
-          const done = window.GTA6_APP && window.GTA6_APP.isDone(pin.id);
-          return `
-            <button type="button" class="pin-list-item ${pin.id === selectedPinId ? "active" : ""} ${done ? "is-done" : ""}" data-pin-id="${pin.id}">
-              <img class="pin-thumb" src="${pin.thumb}" alt="${escAttr(pin.name)}" loading="lazy">
-              <div class="pin-meta">
-                <div class="pin-meta-title">${done ? "✅ " : ""}${escAttr(pin.name)}</div>
-                <div class="pin-meta-sub" style="color:${cat.color}">${cat.icon} ${escAttr(pin.zone)}</div>
-              </div>
-            </button>
-          `;
-        })
+      listEl.innerHTML = visible
+        .map(
+          (p) => `
+          <button type="button" class="pin-row ${p.id === fullSelectedPin ? "active" : ""}" data-pid="${p.id}">
+            <img src="${escAttr(p.thumb)}" alt="${escAttr(p.name)}" loading="lazy">
+            <div class="pin-row-info">
+              <div class="pin-row-title">${escAttr(p.name)}</div>
+              <div class="pin-row-sub">${escAttr(p.zone)}</div>
+            </div>
+          </button>
+        `
+        )
         .join("");
 
-      listEl.querySelectorAll(".pin-list-item").forEach((btn) => {
-        btn.addEventListener("click", () => focusPin(btn.dataset.pinId, false));
+      listEl.querySelectorAll(".pin-row").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pin = DATA.pins.find((x) => x.id === btn.dataset.pid);
+          if (!pin || !fullMap) return;
+          fullSelectedPin = pin.id;
+          listEl.querySelectorAll(".pin-row").forEach((r) => r.classList.toggle("active", r.dataset.pid === pin.id));
+          fullMap.flyTo(toLatLng(pin.x, pin.y), CFG.focusZoom, { duration: 0.85 });
+          setTimeout(() => { if (fullMarkers[pin.id]) fullMarkers[pin.id].openPopup(); }, 400);
+        });
       });
     }
   }
 
-  function highlightSidebarItem(pinId) {
-    document.querySelectorAll(".pin-list-item").forEach((el) => {
-      el.classList.toggle("active", el.dataset.pinId === pinId);
-    });
-  }
+  function bindGlobalMapControls() {
+    const popupStyleBtn = document.getElementById("btn-popup-style");
+    if (popupStyleBtn) popupStyleBtn.addEventListener("click", toggleStyle);
 
-  function focusPin(pinId, scrollToMap = true, targetZoom = CFG.focusZoom) {
-    const pin = DATA.pins.find((p) => p.id === pinId);
-    if (!pin || !map) return;
+    const popupZoomBtn = document.getElementById("btn-popup-zoommax");
+    if (popupZoomBtn) popupZoomBtn.addEventListener("click", zoomPopupMax);
 
-    if (!activeCats.has(pin.cat)) {
-      activeCats.add(pin.cat);
-      const chip = document.querySelector(`.filter-chip[data-cat="${pin.cat}"]`);
-      if (chip) chip.classList.add("active");
-      renderPins();
-    }
+    const fullStyleBtn = document.getElementById("btn-full-style");
+    if (fullStyleBtn) fullStyleBtn.addEventListener("click", toggleStyle);
 
-    selectedPinId = pin.id;
-    highlightSidebarItem(pin.id);
+    const fullResetBtn = document.getElementById("btn-full-reset");
+    if (fullResetBtn) fullResetBtn.addEventListener("click", () => { if (fullMap) fullMap.fitBounds(getLeonidaBounds(), { padding: [12, 12] }); });
 
-    if (scrollToMap) {
-      const sec = document.getElementById("mapa");
-      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    map.flyTo(toLatLng(pin.x, pin.y), targetZoom, { duration: 0.9 });
-    setTimeout(() => {
-      const m = markersById[pin.id];
-      if (m) m.openPopup();
-    }, 450);
-  }
-
-  function zoomMax(pinId) {
-    focusPin(pinId, false, CFG.maxZoom);
-  }
-
-  function bindControls() {
-    const searchEl = document.getElementById("map-search");
-    if (searchEl) {
-      searchEl.addEventListener("input", (e) => {
-        searchQuery = e.target.value.trim();
-        renderPins();
-      });
-    }
-
-    const styleBtn = document.getElementById("btn-map-style");
-    if (styleBtn) {
-      styleBtn.addEventListener("click", () => {
-        applyStyle(currentStyle === "night" ? "day" : "night");
-      });
-    }
-
-    const resetBtn = document.getElementById("btn-map-reset");
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        map.fitBounds(getLeonidaBounds(), { padding: [10, 10] });
-      });
-    }
-
-    const zonesBtn = document.getElementById("btn-map-zones");
-    if (zonesBtn) {
-      zonesBtn.addEventListener("click", () => {
-        showZones = !showZones;
-        zonesBtn.classList.toggle("active", showZones);
-        updateZoomHud();
-      });
-    }
-
-    const fsBtn = document.getElementById("btn-map-fullscreen");
-    if (fsBtn) {
-      fsBtn.addEventListener("click", () => {
-        const shell = document.getElementById("map-shell");
-        if (!shell) return;
-        const isFs = shell.classList.toggle("is-fullscreen");
-        fsBtn.classList.toggle("active", isFs);
-        fsBtn.textContent = isFs ? "✕ Salir pantalla completa" : "⛶ Pantalla completa";
-        setTimeout(() => map.invalidateSize(), 120);
-      });
-    }
-
-    const coordBtn = document.getElementById("btn-map-coords");
-    if (coordBtn) {
-      coordBtn.addEventListener("click", () => {
-        coordMode = !coordMode;
-        coordBtn.classList.toggle("active", coordMode);
-        const toast = document.getElementById("coord-toast");
+    const fullCoordBtn = document.getElementById("btn-full-coords");
+    if (fullCoordBtn) {
+      fullCoordBtn.addEventListener("click", () => {
+        fullCoordMode = !fullCoordMode;
+        const toast = document.getElementById("full-coord-toast");
         if (toast) {
-          toast.textContent = "Modo Coordenadas activo: haz zoom máximo al edificio y haz clic.";
-          toast.classList.toggle("show", coordMode);
+          toast.textContent = "Haz clic en cualquier edificio para copiar sus coordenadas.";
+          toast.classList.toggle("show", fullCoordMode);
         }
+      });
+    }
+
+    const fullSearchEl = document.getElementById("fullmap-search");
+    if (fullSearchEl) {
+      fullSearchEl.addEventListener("input", (e) => {
+        fullSearch = e.target.value.trim();
+        renderFullPins();
       });
     }
   }
 
   return {
-    init,
-    renderPins,
-    focusPin,
-    zoomMax
+    bindGlobalMapControls,
+    showGuideOnPopupMap,
+    ensureFullMap,
+    renderFullPins
   };
 })();
