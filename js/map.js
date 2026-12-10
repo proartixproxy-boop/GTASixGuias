@@ -1,45 +1,114 @@
 /* =========================================================
-   GTASixGuias — Mapa Live HD Ampliable de Leonida (Leaflet)
+   GTASixGuias — Mapa Live Ultra-HD Multi-Zoom (Leaflet Tiles)
+   Teselas 1024px (Zoom 0..5 nativo -> nitidez 1:1 hasta Zoom 7)
+   con conmutador Día/Noche y atribución Open GTA 6 Map (CC BY 4.0)
    ========================================================= */
 
 window.GTA6_MAP = (function () {
   const DATA = window.GTA6_DATA;
-  const W = DATA.map.width;
-  const H = DATA.map.height;
+  const CFG = DATA.map;
+  const B = CFG.bounds;
 
   let map = null;
+  let tileLayer = null;
   let pinLayer = null;
   let zoneLayer = null;
   let markersById = {};
   let activeCats = new Set(Object.keys(DATA.categories));
   let searchQuery = "";
+  let currentStyle = CFG.defaultStyle || "night";
   let showZones = true;
   let coordMode = false;
   let selectedPinId = null;
 
+  // En Leaflet L.CRS.Simple con las teselas de Open GTA 6 Map: lat = -y, lng = x
   function toLatLng(x, y) {
-    return [H - y, x];
+    return [-y, x];
+  }
+
+  function escAttr(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function getLeonidaBounds() {
+    return L.latLngBounds(toLatLng(B.minX, B.maxY), toLatLng(B.maxX, B.minY));
+  }
+
+  function buildTileLayer(styleName) {
+    const base = CFG.tileBase;
+    return L.tileLayer(`${base}/tiles/${styleName}/{z}/{z},{y},{x}.webp`, {
+      tileSize: 256,
+      minZoom: CFG.minZoom,
+      minNativeZoom: 0,
+      maxZoom: CFG.maxZoom,
+      maxNativeZoom: CFG.maxNativeZoom,
+      bounds: getLeonidaBounds(),
+      noWrap: true,
+      keepBuffer: 4,
+      updateWhenIdle: false,
+      attribution:
+        'Mapa Ultra-HD: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0)'
+    });
+  }
+
+  function applyStyle(styleName) {
+    if (!CFG.styles[styleName] || !map) return;
+    currentStyle = styleName;
+    if (tileLayer) map.removeLayer(tileLayer);
+    tileLayer = buildTileLayer(styleName).addTo(map);
+
+    const mapEl = document.getElementById("leonida-map");
+    if (mapEl) mapEl.style.background = CFG.styles[styleName].bg;
+
+    const btn = document.getElementById("btn-map-style");
+    if (btn) {
+      const next = currentStyle === "night" ? "day" : "night";
+      btn.textContent = CFG.styles[next].label;
+      btn.title = `Cambiar a mapa ${next === "day" ? "de Día" : "de Noche"}`;
+    }
+  }
+
+  function updateZoomHud() {
+    const hud = document.getElementById("zoom-hud");
+    if (!hud || !map) return;
+    const z = map.getZoom();
+    const mult = Math.round(Math.pow(2, z + 1) * 10) / 10;
+    const tier = z >= 5 ? "Ultra-HD Edificios" : z >= 3 ? "HD Calles" : "Vista Regional";
+    hud.textContent = `Zoom ${z.toFixed(1)} (${mult}×) · ${tier}`;
+
+    // Ocultar automáticamente etiquetas grandes de distrito al acercar a edificios (zoom >= 4.5)
+    if (zoneLayer) {
+      const shouldShow = showZones && z < 4.5;
+      if (shouldShow && !map.hasLayer(zoneLayer)) map.addLayer(zoneLayer);
+      if (!shouldShow && map.hasLayer(zoneLayer)) map.removeLayer(zoneLayer);
+    }
   }
 
   function init() {
     const el = document.getElementById("leonida-map");
     if (!el || typeof L === "undefined") return;
 
-    const bounds = [[0, 0], [H, W]];
+    const leonidaBounds = getLeonidaBounds();
+    const panBounds = leonidaBounds.pad(0.25);
 
     map = L.map(el, {
       crs: L.CRS.Simple,
-      minZoom: -2,
-      maxZoom: 2.25,
-      zoomSnap: 0.25,
+      minZoom: CFG.minZoom,
+      maxZoom: CFG.maxZoom,
+      zoomSnap: 0.5,
       zoomDelta: 0.5,
-      maxBounds: [[-250, -250], [H + 250, W + 250]],
+      wheelPxPerZoomLevel: 90,
+      maxBounds: panBounds,
       maxBoundsViscosity: 0.85,
-      attributionControl: false
+      attributionControl: true
     });
 
-    L.imageOverlay(DATA.map.imageUrl, bounds).addTo(map);
-    map.fitBounds(bounds);
+    applyStyle(currentStyle);
+    map.fitBounds(leonidaBounds, { padding: [10, 10] });
 
     zoneLayer = L.layerGroup().addTo(map);
     pinLayer = L.layerGroup().addTo(map);
@@ -48,14 +117,17 @@ window.GTA6_MAP = (function () {
     renderFilters();
     renderPins();
     bindControls();
+    updateZoomHud();
+
+    map.on("zoomend", updateZoomHud);
 
     map.on("click", (e) => {
       if (!coordMode) return;
-      const px = Math.round(e.latlng.lng);
-      const py = Math.round(H - e.latlng.lat);
+      const px = Math.round(e.latlng.lng * 100) / 100;
+      const py = Math.round(-e.latlng.lat * 100) / 100;
       const toast = document.getElementById("coord-toast");
       if (toast) {
-        toast.textContent = `Coordenadas exactas → x: ${px}, y: ${py} (copiado si está permitido)`;
+        toast.textContent = `Coordenadas exactas → x: ${px}, y: ${py} (Zoom ${map.getZoom().toFixed(1)})`;
         toast.classList.add("show");
       }
       if (navigator.clipboard) {
@@ -69,7 +141,7 @@ window.GTA6_MAP = (function () {
     DATA.zones.forEach((z) => {
       const icon = L.divIcon({
         className: "zone-label-div",
-        html: `<div class="zone-label-pill">${z.name}</div>`,
+        html: `<div class="zone-label-pill">${escAttr(z.name)}</div>`,
         iconSize: [0, 0]
       });
       L.marker(toLatLng(z.x, z.y), { icon, interactive: false }).addTo(zoneLayer);
@@ -117,14 +189,6 @@ window.GTA6_MAP = (function () {
     );
   }
 
-  function escAttr(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  }
-
   function buildPopupHtml(pin) {
     const cat = DATA.categories[pin.cat];
     const done = window.GTA6_APP && window.GTA6_APP.isDone(pin.id);
@@ -139,6 +203,7 @@ window.GTA6_MAP = (function () {
           <div class="popup-actions">
             <button type="button" class="btn btn-primary btn-sm" onclick="window.GTA6_APP.openGuide('${escAttr(pin.guideId)}')">📖 Ver guía paso a paso</button>
             <button type="button" class="btn btn-secondary btn-sm" data-lb-src="${escAttr(pin.map3d)}" data-lb-cap="${escAttr(pin.map3dCap)}">🗺️ Mapa 3D HD</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.GTA6_MAP.zoomMax('${escAttr(pin.id)}')">🔍 Zoom Máx (7×)</button>
             ${pin.trackable ? `<button type="button" class="btn btn-secondary btn-sm" onclick="window.GTA6_APP.toggleDone('${escAttr(pin.id)}')">${done ? "✅ Conseguido" : "☐ Marcar"}</button>` : ""}
           </div>
         </div>
@@ -167,7 +232,7 @@ window.GTA6_MAP = (function () {
 
       const marker = L.marker(toLatLng(pin.x, pin.y), { icon })
         .addTo(pinLayer)
-        .bindPopup(() => buildPopupHtml(pin), { maxWidth: 310 });
+        .bindPopup(() => buildPopupHtml(pin), { maxWidth: 315 });
 
       marker.on("click", () => {
         selectedPinId = pin.id;
@@ -188,10 +253,10 @@ window.GTA6_MAP = (function () {
           const done = window.GTA6_APP && window.GTA6_APP.isDone(pin.id);
           return `
             <button type="button" class="pin-list-item ${pin.id === selectedPinId ? "active" : ""} ${done ? "is-done" : ""}" data-pin-id="${pin.id}">
-              <img class="pin-thumb" src="${pin.thumb}" alt="${pin.name}" loading="lazy">
+              <img class="pin-thumb" src="${pin.thumb}" alt="${escAttr(pin.name)}" loading="lazy">
               <div class="pin-meta">
-                <div class="pin-meta-title">${done ? "✅ " : ""}${pin.name}</div>
-                <div class="pin-meta-sub" style="color:${cat.color}">${cat.icon} ${pin.zone}</div>
+                <div class="pin-meta-title">${done ? "✅ " : ""}${escAttr(pin.name)}</div>
+                <div class="pin-meta-sub" style="color:${cat.color}">${cat.icon} ${escAttr(pin.zone)}</div>
               </div>
             </button>
           `;
@@ -210,11 +275,10 @@ window.GTA6_MAP = (function () {
     });
   }
 
-  function focusPin(pinId, scrollToMap = true) {
+  function focusPin(pinId, scrollToMap = true, targetZoom = CFG.focusZoom) {
     const pin = DATA.pins.find((p) => p.id === pinId);
     if (!pin || !map) return;
 
-    // Ensure its category filter is active
     if (!activeCats.has(pin.cat)) {
       activeCats.add(pin.cat);
       const chip = document.querySelector(`.filter-chip[data-cat="${pin.cat}"]`);
@@ -230,11 +294,15 @@ window.GTA6_MAP = (function () {
       if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    map.flyTo(toLatLng(pin.x, pin.y), 1.0, { duration: 0.85 });
+    map.flyTo(toLatLng(pin.x, pin.y), targetZoom, { duration: 0.9 });
     setTimeout(() => {
       const m = markersById[pin.id];
       if (m) m.openPopup();
-    }, 350);
+    }, 450);
+  }
+
+  function zoomMax(pinId) {
+    focusPin(pinId, false, CFG.maxZoom);
   }
 
   function bindControls() {
@@ -246,10 +314,17 @@ window.GTA6_MAP = (function () {
       });
     }
 
+    const styleBtn = document.getElementById("btn-map-style");
+    if (styleBtn) {
+      styleBtn.addEventListener("click", () => {
+        applyStyle(currentStyle === "night" ? "day" : "night");
+      });
+    }
+
     const resetBtn = document.getElementById("btn-map-reset");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        map.fitBounds([[0, 0], [H, W]]);
+        map.fitBounds(getLeonidaBounds(), { padding: [10, 10] });
       });
     }
 
@@ -258,8 +333,7 @@ window.GTA6_MAP = (function () {
       zonesBtn.addEventListener("click", () => {
         showZones = !showZones;
         zonesBtn.classList.toggle("active", showZones);
-        if (showZones) map.addLayer(zoneLayer);
-        else map.removeLayer(zoneLayer);
+        updateZoomHud();
       });
     }
 
@@ -282,7 +356,7 @@ window.GTA6_MAP = (function () {
         coordBtn.classList.toggle("active", coordMode);
         const toast = document.getElementById("coord-toast");
         if (toast) {
-          toast.textContent = "Modo Coordenadas activo: haz clic en cualquier punto del mapa HD.";
+          toast.textContent = "Modo Coordenadas activo: haz zoom máximo al edificio y haz clic.";
           toast.classList.toggle("show", coordMode);
         }
       });
@@ -292,6 +366,7 @@ window.GTA6_MAP = (function () {
   return {
     init,
     renderPins,
-    focusPin
+    focusPin,
+    zoomMax
   };
 })();

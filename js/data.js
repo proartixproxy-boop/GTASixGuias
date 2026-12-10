@@ -1,15 +1,27 @@
 /* =========================================================
-   GTASixGuias — Base de datos modular de Mapa Live HD y Guías
+   GTASixGuias — Base de datos modular de Mapa Ultra-HD (Tiles) y Guías
+   Motor de mapa: teselas multi-zoom 1024px (equivalente 131K px en Zoom 7)
+   con modo Día y Noche cortesía de Open GTA 6 Map (CC BY 4.0).
+
    Para añadir un nuevo coche, arma o secreto:
-   1. Añade un pin en PINS (usa el botón "🎯 Coords" en el mapa para obtener [x, y])
-   2. Añade su guía detallada en GUIDES enlazando el mismo id
+   1. Activa "🎯 Coords" en el mapa, haz zoom máximo al edificio y copia [x, y]
+   2. Añade el marcador en PINS y su guía detallada en GUIDES
    ========================================================= */
 
 window.GTA6_DATA = {
   map: {
-    imageUrl: "./assets/map/leonida_hd.webp",
-    width: 2200,
-    height: 2521
+    tileBase: "https://fbritoferreira.github.io/gta6",
+    defaultStyle: "night",
+    styles: {
+      night: { label: "🌙 Noche", bg: "#09182c" },
+      day:   { label: "☀️ Día",   bg: "#015a90" }
+    },
+    // Área real de teselas de Leonida en unidades 0..1024
+    bounds: { minX: 160, minY: 160, maxX: 832, maxY: 800 },
+    minZoom: -0.5,
+    maxZoom: 7,
+    maxNativeZoom: 5, // Cada tesela de zoom 5 es 1024x1024px (4x Retina sobre tileSize 256 -> nitidez 1:1 hasta Zoom 7)
+    focusZoom: 5.5
   },
 
   categories: {
@@ -19,26 +31,29 @@ window.GTA6_DATA = {
     mecanicas: { label: "Talleres y Mecánicas",   icon: "🔧", color: "#a78bfa" }
   },
 
-  // Etiquetas de zonas clave sobre el mapa HD (coordenadas píxel exactas)
+  // Etiquetas de regiones y barrios (coordenadas exactas 0..1024)
   zones: [
-    { name: "Mount Kalaga",        x: 1120, y: 400  },
-    { name: "Lake Leonida",        x: 1380, y: 690  },
-    { name: "Ambrosia",            x: 1200, y: 860  },
-    { name: "Port Gellhorn",       x: 685,  y: 910  },
-    { name: "Belville",            x: 1510, y: 970  },
-    { name: "Stockyard",           x: 1530, y: 1065 },
-    { name: "Leaf Links",          x: 1685, y: 1055 },
-    { name: "Grassrivers",         x: 1055, y: 1210 },
-    { name: "Balsero",             x: 1295, y: 1265 },
-    { name: "VCIA (Aeropuerto)",   x: 1245, y: 1470 },
-    { name: "Downtown Vice City",  x: 1545, y: 1320 },
-    { name: "Ocean Beach",         x: 1875, y: 1410 },
-    { name: "Peacock Estates",     x: 1465, y: 1805 },
-    { name: "Hamlet",              x: 1240, y: 1895 },
-    { name: "Key Lento",           x: 1280, y: 2240 }
+    { name: "Mount Kalaga",       x: 404.8, y: 312.9 },
+    { name: "Lake Leonida",       x: 450.3, y: 364.1 },
+    { name: "Port Gellhorn",      x: 305.8, y: 379.8 },
+    { name: "Ambrosia",           x: 415.8, y: 380.8 },
+    { name: "Waning Sands",       x: 503.1, y: 387.4 },
+    { name: "Belville",           x: 487.9, y: 423.2 },
+    { name: "Leaf Links",         x: 534.3, y: 440.3 },
+    { name: "Stockyard",          x: 497.0, y: 458.3 },
+    { name: "Ocean Beach",        x: 569.4, y: 476.0 },
+    { name: "Balsero",            x: 441.6, y: 484.6 },
+    { name: "Downtown Vice City", x: 496.4, y: 495.3 },
+    { name: "Starfish Island",    x: 540.3, y: 491.3 },
+    { name: "VCIA (Aeropuerto)",  x: 437.8, y: 536.2 },
+    { name: "Peacock Estates",    x: 477.5, y: 592.0 },
+    { name: "Hamlet",             x: 421.4, y: 610.6 },
+    { name: "Watson Bay",         x: 358.9, y: 619.5 },
+    { name: "Grassrivers",        x: 428.5, y: 660.6 },
+    { name: "Key Lento",          x: 437.0, y: 700.4 }
   ],
 
-  // Pines exactos calibrados sobre leonida_hd.webp (2200x2521)
+  // Pines con precisión exacta a nivel de edificio/habitación (unidades 0..1024)
   pins: [
     {
       id: "gauntlet",
@@ -46,8 +61,8 @@ window.GTA6_DATA = {
       cat: "coches",
       name: "Bravado Devil's Rope Gauntlet",
       zone: "Hog Stars Garage · Acacia St, Ambrosia",
-      x: 1218,
-      y: 805,
+      x: 425.4,
+      y: 384.6,
       trackable: true,
       price: "$8,500 registro",
       shortDesc: "Muscle car con cristales laminados antibalas y gran carrocería. Entra por el tragaluz del tejado.",
@@ -61,8 +76,8 @@ window.GTA6_DATA = {
       cat: "coches",
       name: "Buckingham Bourbon Windsor",
       zone: "Sound4Sound Studio · Stockyard (Vice City)",
-      x: 1522,
-      y: 1114,
+      x: 499.4,
+      y: 451.7,
       trackable: true,
       price: "$9,500 registro",
       shortDesc: "Descapotable de lujo con cristales antibalas y resistencia 4.7. Sin localizador; recuerda cerrar la capota.",
@@ -76,8 +91,8 @@ window.GTA6_DATA = {
       cat: "coches",
       name: "Granforma Tsunami Zorrusso",
       zone: "Mansión Palladia Lane · Peacock Estates",
-      x: 1453,
-      y: 1758,
+      x: 479.3,
+      y: 595.6,
       trackable: true,
       price: "$87,400 registro",
       shortDesc: "Superdeportivo élite (Vel 8.6) con neumáticos 100% antibalas. Oculto tras la puerta marrón del garaje.",
@@ -91,8 +106,8 @@ window.GTA6_DATA = {
       cat: "coches",
       name: "Canis Gunrunner Kamacho",
       zone: "Leonida Carrier Warehouse · Balsero",
-      x: 1290,
-      y: 1310,
+      x: 439.8,
+      y: 490.8,
       trackable: true,
       price: "$6,700 registro",
       shortDesc: "Todoterreno táctico 4x4 blindado con camuflaje hexagonal. Infiltración por escalera y escotilla del tejado.",
@@ -106,8 +121,8 @@ window.GTA6_DATA = {
       cat: "armas",
       name: "Fusil GRX-556 (Arma Única)",
       zone: "Leonida Carrier Warehouse · Balsero",
-      x: 1277,
-      y: 1298,
+      x: 439.56,
+      y: 489.59,
       trackable: true,
       price: "Gratis (Operación ilegal)",
       shortDesc: "Variante táctica camuflada del Duke 556 dentro de una maleta negra rígida en la planta baja del almacén.",
@@ -121,8 +136,8 @@ window.GTA6_DATA = {
       cat: "armas",
       name: "Pistola San4San K17 (Arma Única)",
       zone: "Sound4Sound Studio · Stockyard",
-      x: 1536,
-      y: 1104,
+      x: 499.81,
+      y: 451.97,
       trackable: true,
       price: "Gratis (Operación ilegal)",
       shortDesc: "Pistola exclusiva con camuflaje urbano en el maletín del cuarto trasero junto a la caja de EXPLOSIVES.",
@@ -136,8 +151,8 @@ window.GTA6_DATA = {
       cat: "botin",
       name: "Reloj Crowex 'Midas' + Caja Fuerte (9256)",
       zone: "Oficinas superiores · Leonida Carrier Warehouse",
-      x: 1303,
-      y: 1298,
+      x: 440.0,
+      y: 490.0,
       trackable: true,
       price: "Botín de alto valor",
       shortDesc: "Reloj de lujo sobre el escritorio y caja fuerte en la oficina contigua (código en nota del despacho: 9256).",
@@ -151,8 +166,8 @@ window.GTA6_DATA = {
       cat: "botin",
       name: "Caja Fuerte de Sound4Sound Studio",
       zone: "Cabina de grabación · Stockyard",
-      x: 1510,
-      y: 1124,
+      x: 499.8,
+      y: 452.4,
       trackable: true,
       price: "Efectivo directo",
       shortDesc: "Caja fuerte en la cabina de grabación iluminada en violeta; se fuerza directamente con el dial (sin código).",
@@ -161,16 +176,31 @@ window.GTA6_DATA = {
       map3dCap: "Sound4Sound Studio en Stockyard (noroeste de Vice City)."
     },
     {
+      id: "pns-ambrosia",
+      guideId: "mecanicas-robo-registro",
+      cat: "mecanicas",
+      name: "Pay 'N' Spray — Ambrosia",
+      zone: "Ambrosia · A 1 manzana de Hog Stars",
+      x: 427.6,
+      y: 386.5,
+      trackable: false,
+      price: "Taller de registro",
+      shortDesc: "El taller más rápido al salir de Hog Stars Garage para registrar el Devil's Rope Gauntlet ($8,500).",
+      thumb: "./assets/img/06_gauntlet_stats_registro.webp",
+      map3d: "./assets/img/01_gauntlet_mapa_regional.webp",
+      map3dCap: "Ambrosia, junto al taller Hog Stars."
+    },
+    {
       id: "pns-gellhorn",
       guideId: "mecanicas-robo-registro",
       cat: "mecanicas",
       name: "Pay 'N' Spray — Port Gellhorn",
       zone: "Port Gellhorn · Condado de Kelly",
-      x: 695,
-      y: 840,
+      x: 306.3,
+      y: 389.9,
       trackable: false,
       price: "Taller de registro",
-      shortDesc: "Taller cercano para registrar el Bravado Devil's Rope Gauntlet ($8,500) y reparar daños de combate.",
+      shortDesc: "Taller clásico del Condado de Kelly para registrar vehículos robados y reparar daños de combate.",
       thumb: "./assets/img/06_gauntlet_stats_registro.webp",
       map3d: "./assets/img/01_gauntlet_mapa_regional.webp",
       map3dCap: "Zona oeste del Condado de Kelly (Port Gellhorn)."
@@ -181,8 +211,8 @@ window.GTA6_DATA = {
       cat: "mecanicas",
       name: "Pay 'N' Spray — Stockyard",
       zone: "Stockyard · Noroeste de Vice City",
-      x: 1495,
-      y: 1145,
+      x: 498.4,
+      y: 457.4,
       trackable: false,
       price: "Taller de registro",
       shortDesc: "A solo unas manzanas de Sound4Sound Studio: ideal para registrar el Buckingham Bourbon Windsor ($9,500).",
@@ -191,13 +221,28 @@ window.GTA6_DATA = {
       map3dCap: "Vice-Dale County: Pay 'N' Spray junto al distrito de Stockyard."
     },
     {
+      id: "pns-balsero",
+      guideId: "mecanicas-robo-registro",
+      cat: "mecanicas",
+      name: "Pay 'N' Spray — Balsero",
+      zone: "Balsero · Norte de VCIA",
+      x: 455.0,
+      y: 500.8,
+      trackable: false,
+      price: "Taller de registro",
+      shortDesc: "El taller más cercano al Leonida Carrier Warehouse para registrar el Canis Gunrunner Kamacho ($6,700).",
+      thumb: "./assets/img/24_kamacho_vehiculo_garaje.webp",
+      map3d: "./assets/img/21_kamacho_mapa_regional.webp",
+      map3dCap: "Balsero, al norte del aeropuerto internacional VCIA."
+    },
+    {
       id: "pns-hamlet",
       guideId: "mecanicas-robo-registro",
       cat: "mecanicas",
       name: "Pay 'N' Spray — Hamlet",
       zone: "Hamlet · South Vice-Dale County",
-      x: 1225,
-      y: 1835,
+      x: 419.6,
+      y: 619.6,
       trackable: false,
       price: "Taller de registro",
       shortDesc: "El taller más rápido al salir de Peacock Estates para registrar el Granforma Tsunami Zorrusso ($87,400).",
@@ -211,8 +256,8 @@ window.GTA6_DATA = {
       cat: "mecanicas",
       name: "Clonador de Llaves (Key Cloner v1.6.9)",
       zone: "Hathaway Apartments Garage · Ocean Beach",
-      x: 1860,
-      y: 1345,
+      x: 569.4,
+      y: 483.3,
       trackable: true,
       price: "Misión Cap. 3 (Randy)",
       shortDesc: "Completa 'Clonin' Keys, Makin' Gs' en Ocean Beach para desbloquear la app que abre superdeportivos sin llave.",
@@ -238,7 +283,7 @@ window.GTA6_DATA = {
       specs: [
         ["Tipo", "Muscle Car especial"],
         ["Protección real", "Cristales laminados antibalas + chasis resistente"],
-        ["Coste de registro", "$8,500 (Pay 'N' Spray / Moses)"],
+        ["Coste de registro", "$8,500 (Pay 'N' Spray Ambrosia / Port Gellhorn)"],
         ["Localizador", "Sin localizador avanzado obligatorio"],
         ["Rating taller", "169 Off-road / 761 [A]"]
       ],
@@ -269,7 +314,7 @@ window.GTA6_DATA = {
         },
         {
           title: "Sube al Devil's Rope Gauntlet y escapa hacia el taller",
-          text: "El muscle car oscuro con vinilo de alambre de púas naranja está aparcado justo debajo de los tragaluces encarando la salida. Arráncalo, acelera hacia la calle y llévalo al Pay 'N' Spray de Port Gellhorn para registrarlo por $8,500.",
+          text: "El muscle car oscuro con vinilo de alambre de púas naranja está aparcado justo debajo de los tragaluces encarando la salida. Arráncalo, acelera hacia la calle y llévalo al Pay 'N' Spray de Ambrosia (a una manzana) o Port Gellhorn para registrarlo por $8,500.",
           img: "./assets/img/05_gauntlet_interior_taller.webp",
           cap: "El Bravado Devil's Rope Gauntlet aparcado dentro de Hog Stars Garage."
         },
@@ -412,7 +457,7 @@ window.GTA6_DATA = {
       specs: [
         ["Tipo", "Todoterreno táctico 4x4 blindado"],
         ["Protección real", "Chasis reforzado militar + gran tracción todoterreno"],
-        ["Coste de registro", "$6,700 (Valor de venta aprox.: $16,140)"],
+        ["Coste de registro", "$6,700 (Pay 'N' Spray Balsero)"],
         ["Botín extra en la nave", "Fusil GRX-556, reloj Crowex 'Midas' y caja fuerte"],
         ["Actividad", "Robbery Opportunity (Balsero)"]
       ],
@@ -431,7 +476,7 @@ window.GTA6_DATA = {
         },
         {
           title: "Despeja el almacén y baja a la bahía sureste",
-          text: "Elimina a los traficantes armados (aprovecha para saquear el GRX-556 en la planta baja y el reloj + caja fuerte en el despacho superior) y dirígete al muelle de carga del lado sureste.",
+          text: "Elimina a los traficantes armados (aprovecha para saquear el GRX-556 en la planta baja y el reloj + caja fuerte en el despacho superior) y dirígete al muelle de carga del lado sureste para salir con el Kamacho hacia el Pay 'N' Spray de Balsero.",
           img: "./assets/img/24_kamacho_vehiculo_garaje.webp",
           cap: "El Canis Gunrunner Kamacho estacionado frente al portón abierto de la bahía sureste."
         }

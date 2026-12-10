@@ -1,8 +1,9 @@
 # GTASixGuias — Mapa Live HD de Leonida y Guías de GTA 6
 
-Portal web interactivo alojado en **GitHub Pages** con un **mapa live HD ampliable de Leonida (`2200×2521`)** y tutoriales paso a paso ilustrados con capturas reales en **1080p** (WebP optimizado).
+Portal web interactivo alojado en **GitHub Pages** con un **mapa live Ultra-HD por teselas multi-zoom (`1024×1024 px` por tesela, nítido hasta Zoom 7 a nivel de edificios y garajes, modo Día/Noche)** y tutoriales paso a paso ilustrados con capturas reales en **1080p** (WebP optimizado).
 
 - **Web en vivo (GitHub Pages):** `https://proartixproxy-boop.github.io/GTASixGuias/`
+- **Atribución del mapa base:** Teselas Ultra-HD y coordenadas base de [Open GTA 6 Map (fbritoferreira)](https://github.com/fbritoferreira/gta6), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Contenido incluido (v1.0)
 - **Mapa Live HD interactivo (Leaflet.js):** zoom suave, filtros por categoría (*Coches Blindados*, *Armas Únicas*, *Cajas Fuertes y Botín*, *Talleres y Mecánicas*), buscador en tiempo real, pantalla completa, etiquetas de zonas y modo **🎯 Coords** para obtener coordenadas píxel exactas al añadir nuevos puntos.

@@ -28,12 +28,12 @@
   <main class="container" id="inicio">
     <section class="hero">
       <div class="hero-content">
-        <span class="hero-tag">GTA VI · Leonida · Capturas 1080p Verificadas</span>
-        <h1>Mapa Live HD de Leonida y Guías Paso a Paso de GTA 6</h1>
+        <span class="hero-tag">GTA VI · Leonida · Mapa Ultra-HD Multi-Zoom · Capturas 1080p</span>
+        <h1>Mapa Live Ultra-HD de Leonida y Guías Paso a Paso de GTA 6</h1>
         <p>
-          Explora el mapa completo de <strong>Leonida en alta resolución (2200×2521)</strong> con zoom suave por zonas,
-          filtros interactivos para <strong>coches blindados, armas únicas, cajas fuertes y talleres</strong>,
-          y tutoriales ilustrados con capturas reales del mapa 3D y pruebas en vídeo.
+          Explora el mapa completo de <strong>Leonida por teselas Ultra-HD (1024 px por tesela, sin emborronarse hasta nivel de edificios, piscinas y garajes)</strong> en modo <strong>Noche o Día</strong>,
+          con filtros para <strong>coches blindados, armas únicas, cajas fuertes y talleres</strong>,
+          y tutoriales ilustrados con capturas reales en 1080p.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#mapa">🗺️ Abrir Mapa Live HD</a>
@@ -48,8 +48,8 @@
     <section id="mapa">
       <div class="section-head">
         <div>
-          <h2>🗺️ Mapa Live HD de Leonida (Ampliable)</h2>
-          <p class="section-sub">Haz zoom con la rueda o pellizcando en el móvil. Pulsa cualquier marcador para ver su foto 1080p, su mapa 3D exacto del juego y abrir su tutorial.</p>
+          <h2>🗺️ Mapa Live Ultra-HD de Leonida (Zoom Máximo Sin Desenfoque)</h2>
+          <p class="section-sub">Teselas 1024×1024 por nivel hasta Zoom 7 (detalle exacto de cada edificio y calle). Pulsa cualquier marcador para acercar al máximo o abrir su guía.</p>
         </div>
       </div>
 
@@ -58,17 +58,19 @@
           <div class="filter-group" id="map-filters"></div>
           <div class="map-tools-right">
             <input type="search" id="map-search" class="search-input" placeholder="Buscar coche, arma o zona..." aria-label="Buscar en el mapa">
+            <button type="button" class="icon-btn" id="btn-map-style" title="Cambiar entre mapa de Día y Noche">☀️ Día</button>
             <button type="button" class="icon-btn active" id="btn-map-zones" title="Mostrar u ocultar nombres de zonas">🏷️ Zonas</button>
             <button type="button" class="icon-btn" id="btn-map-reset" title="Restablecer vista completa de Leonida">⟲ Centrar</button>
             <button type="button" class="icon-btn" id="btn-map-fullscreen" title="Expandir mapa a pantalla completa">⛶ Pantalla completa</button>
-            <button type="button" class="icon-btn" id="btn-map-coords" title="Mostrar coordenadas píxel al hacer clic para añadir nuevos pines">🎯 Coords</button>
+            <button type="button" class="icon-btn" id="btn-map-coords" title="Mostrar coordenadas exactas al hacer clic para añadir nuevos pines">🎯 Coords</button>
           </div>
         </div>
 
         <div class="map-workspace">
           <aside class="map-sidebar" id="map-pin-list" aria-label="Lista de ubicaciones en el mapa"></aside>
           <div class="map-stage">
-            <div id="leonida-map" role="region" aria-label="Mapa interactivo HD de Leonida GTA 6"></div>
+            <div id="leonida-map" role="region" aria-label="Mapa interactivo Ultra-HD de Leonida GTA 6"></div>
+            <div class="zoom-hud" id="zoom-hud">Zoom 0.0 · Vista Regional</div>
             <div class="coord-toast" id="coord-toast"></div>
           </div>
         </div>
@@ -179,7 +181,8 @@
         Progreso guardado localmente en tu navegador · Proyecto abierto en <a href="https://github.com/proartixproxy-boop/GTASixGuias" target="_blank" rel="noopener">GitHub</a>.
       </div>
       <div>
-        Fuentes de capturas 1080p verificadas: Mente Creativa, Mr Lawrence, HUNT N PLAY, BestGamesJustin y guías de Sound4Sound Studio.
+        Fuentes de capturas 1080p verificadas: Mente Creativa, Mr Lawrence, HUNT N PLAY, BestGamesJustin y guías de Sound4Sound Studio.<br>
+        Teselas Ultra-HD y coordenadas base de <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a> bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
       </div>
     </div>
   </footer>
