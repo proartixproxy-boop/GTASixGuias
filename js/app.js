@@ -79,6 +79,8 @@ window.GTA6_APP = (function () {
     if (viewName === "fullmap") {
       window.GTA6_MAP.ensureFullMap();
     }
+    const topbar = document.querySelector(".topbar");
+    if (topbar) topbar.classList.remove("is-hidden");
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -344,7 +346,7 @@ window.GTA6_APP = (function () {
     const cur = slides[carouselIndex];
 
     box.innerHTML = `
-      <div class="carousel-stage">
+      <div class="carousel-stage" id="carousel-swipe-zone">
         <img src="${esc(cur.img)}" alt="${esc(cur.cap)}" data-lb-src="${esc(cur.img)}" data-lb-cap="${esc(cur.role + " — " + cur.cap)}">
         <span class="carousel-count">${carouselIndex + 1} / ${slides.length}</span>
         ${slides.length > 1 ? `
@@ -356,6 +358,15 @@ window.GTA6_APP = (function () {
         <span class="carousel-role">${esc(cur.role)}</span>
         <p class="carousel-caption">${esc(cur.cap)}</p>
       </div>
+      ${slides.length > 1 ? `
+        <div class="carousel-nav-row">
+          <span>Desliza o elige captura (${slides.length} fotos HD)</span>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 9px" onclick="window.GTA6_APP.moveCarousel(-1)">←</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 9px" onclick="window.GTA6_APP.moveCarousel(1)">→</button>
+          </div>
+        </div>
+      ` : ""}
       <div class="carousel-thumbs">
         ${slides
           .map(
@@ -368,6 +379,17 @@ window.GTA6_APP = (function () {
           .join("")}
       </div>
     `;
+
+    // Soporte táctil para deslizar (swipe) entre capturas en móvil
+    const zone = document.getElementById("carousel-swipe-zone");
+    if (zone && slides.length > 1) {
+      let startX = 0;
+      zone.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      zone.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) moveCarousel(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
   }
 
   function renderPopupFacts() {
@@ -480,6 +502,26 @@ window.GTA6_APP = (function () {
         if (e.key === "ArrowRight") moveCarousel(1);
       }
     });
+
+    // Cabecera inteligente: se oculta suavemente al bajar y reaparece al subir
+    const topbarEl = document.querySelector(".topbar");
+    let lastScrollY = window.scrollY;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!topbarEl) return;
+        const y = window.scrollY;
+        if (y <= 40) {
+          topbarEl.classList.remove("is-hidden");
+        } else if (y > lastScrollY + 8 && y > 72) {
+          topbarEl.classList.add("is-hidden");
+        } else if (y < lastScrollY - 8) {
+          topbarEl.classList.remove("is-hidden");
+        }
+        lastScrollY = y;
+      },
+      { passive: true }
+    );
 
     window.addEventListener("hashchange", handleHash);
     handleHash();

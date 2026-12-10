@@ -41,9 +41,15 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   position: sticky;
   top: 0;
   z-index: 800;
-  background: rgba(11, 13, 19, 0.86);
+  background: rgba(11, 13, 19, 0.88);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
+  transition: transform 0.25s ease;
+  will-change: transform;
+}
+
+.topbar.is-hidden {
+  transform: translateY(-105%);
 }
 
 .topbar-inner {
@@ -696,11 +702,10 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 
 .modal-info-pane {
   border-left: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
+  display: block;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 18px;
-  gap: 16px;
 }
 
 /* Carousel inside Map Popup */
@@ -709,15 +714,21 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
+  margin-bottom: 16px;
 }
 
 .carousel-stage {
   position: relative;
+  width: 100%;
+  height: 0;
+  padding-top: 56.25%;
   background: #06080d;
-  aspect-ratio: 16 / 9;
+  overflow: hidden;
 }
 
 .carousel-stage img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -728,15 +739,17 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: rgba(11, 13, 19, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(11, 13, 19, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   color: #fff;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
+  line-height: 1;
   display: grid;
   place-items: center;
+  z-index: 5;
 }
 
 .carousel-arrow:hover { background: var(--accent); border-color: var(--accent); }
@@ -747,21 +760,22 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   position: absolute;
   top: 10px;
   right: 10px;
+  z-index: 5;
   padding: 3px 9px;
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
-  background: rgba(11, 13, 19, 0.78);
+  background: rgba(11, 13, 19, 0.82);
   color: #fff;
 }
 
 .carousel-meta {
-  padding: 13px 15px;
+  padding: 13px 15px 10px;
 }
 
 .carousel-role {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -776,20 +790,31 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   line-height: 1.5;
 }
 
+.carousel-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 15px 10px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
 .carousel-thumbs {
   display: flex;
   gap: 8px;
-  padding: 0 15px 14px;
+  padding: 0 15px 15px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .carousel-thumb {
-  width: 68px;
-  height: 42px;
+  width: 76px;
+  height: 46px;
   border-radius: 7px;
   overflow: hidden;
-  border: 2px solid transparent;
-  opacity: 0.55;
+  border: 2px solid var(--border);
+  opacity: 0.65;
   flex-shrink: 0;
   padding: 0;
   transition: 0.15s ease;
@@ -1036,9 +1061,23 @@ footer {
 
 /* ================= RESPONSIVE ================= */
 @media (max-width: 900px) {
+  .modal-backdrop { padding: 10px; }
   .map-modal { height: 92vh; border-radius: 16px; }
-  .map-modal-body { grid-template-columns: 1fr; grid-template-rows: 46% 54%; }
-  .modal-info-pane { border-left: none; border-top: 1px solid var(--border); }
+  .map-modal-body {
+    display: block;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-map-pane {
+    height: 270px;
+    width: 100%;
+  }
+  .modal-info-pane {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    overflow-y: visible;
+    padding: 14px;
+  }
   .fullmap-grid { grid-template-columns: 1fr; height: auto; }
   .fullmap-stage { height: 500px; }
   .fullmap-list { order: 2; max-height: 250px; border-right: none; border-top: 1px solid var(--border); }
