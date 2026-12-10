@@ -1,5 +1,5 @@
 /* =========================================================
-   GTASixGuias v2.0 — App Limpia, Paso a Paso y Popup con Carrusel
+   GTASixGuias v3.0 — Portal Organizado, Paso a Paso y Popup con Carrusel
    ========================================================= */
 
 window.GTA6_APP = (function () {
@@ -9,6 +9,7 @@ window.GTA6_APP = (function () {
   let doneSet = new Set();
   let homeCat = "all";
   let homeQuery = "";
+  let homeOnlyPending = false;
 
   let currentView = "home";
   let currentGuide = null;
@@ -22,6 +23,12 @@ window.GTA6_APP = (function () {
       .replace(/"/g, "&quot;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
+  }
+
+  function getCategoryOrder() {
+    return Array.isArray(DATA.categoryOrder) && DATA.categoryOrder.length
+      ? DATA.categoryOrder
+      : Object.keys(DATA.categories);
   }
 
   function loadProgress() {
@@ -57,6 +64,18 @@ window.GTA6_APP = (function () {
     const count = [...doneSet].filter((id) => DATA.pins.some((p) => p.id === id && p.trackable)).length;
     const el = document.getElementById("progress-counter");
     if (el) el.textContent = `✓ ${count} / ${total}`;
+
+    const summaryEl = document.getElementById("home-summary");
+    if (summaryEl) {
+      const catCount = getCategoryOrder().filter((k) => DATA.guides.some((g) => g.cat === k)).length;
+      const pct = total ? Math.round((count / total) * 100) : 0;
+      summaryEl.innerHTML = `
+        <span class="summary-chip">📚 <strong>${DATA.guides.length}</strong> guías paso a paso</span>
+        <span class="summary-chip">🗂️ <strong>${catCount}</strong> categorías organizadas</span>
+        <span class="summary-chip">🗺️ <strong>${DATA.pins.length}</strong> marcadores Ultra-HD</span>
+        <span class="summary-chip is-progress">✓ Progreso: <strong>${count}/${total} (${pct}%)</strong></span>
+      `;
+    }
   }
 
   /* ==================== VIEW ROUTING ==================== */
@@ -84,19 +103,34 @@ window.GTA6_APP = (function () {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  /* ==================== HOME CATALOG ==================== */
+  /* ==================== HOME CATALOG (ORGANIZED BY SECTIONS) ==================== */
+  function selectHomeCat(catKey) {
+    homeCat = catKey;
+    renderHomePills();
+    renderCatalog();
+    const bar = document.querySelector(".catalog-bar");
+    if (bar && catKey !== "all") bar.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
   function renderHomePills() {
     const box = document.getElementById("home-cat-pills");
     if (!box) return;
+
+    const order = getCategoryOrder().filter((k) => DATA.guides.some((g) => g.cat === k));
     const items = [
-      { k: "all", label: "Todas" },
-      { k: "coches", label: "🛡️ Coches Blindados" },
-      { k: "especiales", label: "⭐ Coches Especiales" },
-      { k: "armas", label: "🔫 Armas y Cajas Fuertes" },
-      { k: "mecanicas", label: "🔧 Mecánicas" }
+      { k: "all", label: "Todas", count: DATA.guides.length },
+      ...order.map((k) => {
+        const cfg = DATA.categories[k];
+        const count = DATA.guides.filter((g) => g.cat === k).length;
+        return { k, label: `${cfg.icon} ${cfg.shortLabel || cfg.label}`, count };
+      })
     ];
+
     box.innerHTML = items
-      .map((it) => `<button type="button" class="pill ${homeCat === it.k ? "active" : ""}" data-hcat="${it.k}">${it.label}</button>`)
+      .map(
+        (it) =>
+          `<button type="button" class="pill ${homeCat === it.k ? "active" : ""}" data-hcat="${it.k}">${esc(it.label)}<span class="pill-count">${it.count}</span></button>`
+      )
       .join("");
 
     box.querySelectorAll("button").forEach((btn) => {
@@ -108,49 +142,119 @@ window.GTA6_APP = (function () {
     });
   }
 
+  function guideMatchesQuery(g, q) {
+    if (!q) return true;
+    const ql = q.toLowerCase();
+    if (
+      g.title.toLowerCase().includes(ql) ||
+      g.location.toLowerCase().includes(ql) ||
+      g.summary.toLowerCase().includes(ql) ||
+      (g.badge && g.badge.toLowerCase().includes(ql))
+    ) {
+      return true;
+    }
+    if (Array.isArray(g.facts) && g.facts.some((f) => `${f.k} ${f.v}`.toLowerCase().includes(ql))) {
+      return true;
+    }
+    if (Array.isArray(g.codeTable) && g.codeTable.some((r) => `${r.place} ${r.zone} ${r.code} ${r.loot}`.toLowerCase().includes(ql))) {
+      return true;
+    }
+    return false;
+  }
+
+  function renderGuideCard(g) {
+    const done = g.pinId && isDone(g.pinId);
+    return `
+      <article class="guide-card" onclick="window.GTA6_APP.openGuide('${esc(g.id)}')">
+        <div class="guide-card-media">
+          <img src="${esc(g.cover)}" alt="${esc(g.title)}" loading="lazy">
+          <span class="card-cat-tag">${esc(g.badge)} · ${g.steps.length} pasos</span>
+          ${done ? '<span class="card-done-dot" title="Conseguido">✓</span>' : ""}
+        </div>
+        <div class="guide-card-body">
+          <h3>${esc(g.title)}</h3>
+          <div class="guide-card-loc">${esc(g.location)}</div>
+          <p class="guide-card-desc">${esc(g.summary)}</p>
+          <div class="guide-card-foot">
+            <span class="price-tag">${esc(g.price)}</span>
+            <span class="open-link">Abrir paso a paso →</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
   function renderCatalog() {
-    const grid = document.getElementById("guides-grid");
-    if (!grid) return;
+    const container = document.getElementById("guides-grid");
+    if (!container) return;
 
     const list = DATA.guides.filter((g) => {
       if (homeCat !== "all" && g.cat !== homeCat) return false;
-      if (!homeQuery) return true;
-      const q = homeQuery.toLowerCase();
-      return (
-        g.title.toLowerCase().includes(q) ||
-        g.location.toLowerCase().includes(q) ||
-        g.summary.toLowerCase().includes(q)
-      );
+      if (homeOnlyPending && g.pinId && isDone(g.pinId)) return false;
+      return guideMatchesQuery(g, homeQuery);
     });
 
     if (!list.length) {
-      grid.innerHTML = `<p style="color:var(--muted)">No se encontraron guías para "${esc(homeQuery)}".</p>`;
+      container.innerHTML = `<p style="color:var(--muted)">No se encontraron guías${homeQuery ? ` para "${esc(homeQuery)}"` : " pendientes en esta categoría"}.</p>`;
       return;
     }
 
-    grid.innerHTML = list
-      .map((g) => {
-        const done = g.pinId && isDone(g.pinId);
-        return `
-          <article class="guide-card" onclick="window.GTA6_APP.openGuide('${esc(g.id)}')">
-            <div class="guide-card-media">
-              <img src="${esc(g.cover)}" alt="${esc(g.title)}" loading="lazy">
-              <span class="card-cat-tag">${esc(g.badge)} · ${g.steps.length} pasos</span>
-              ${done ? '<span class="card-done-dot" title="Conseguido">✓</span>' : ""}
-            </div>
-            <div class="guide-card-body">
-              <h3>${esc(g.title)}</h3>
-              <div class="guide-card-loc">${esc(g.location)}</div>
-              <p class="guide-card-desc">${esc(g.summary)}</p>
-              <div class="guide-card-foot">
-                <span class="price-tag">${esc(g.price)}</span>
-                <span class="open-link">Abrir paso a paso →</span>
+    // Vista organizada por secciones cuando estás en "Todas" sin búsqueda activa
+    if (homeCat === "all" && !homeQuery) {
+      const order = getCategoryOrder();
+      const sectionsHtml = order
+        .map((catKey) => {
+          const catGuides = list.filter((g) => g.cat === catKey);
+          if (!catGuides.length) return "";
+          const cfg = DATA.categories[catKey];
+          return `
+            <section class="cat-section" id="sec-${esc(catKey)}">
+              <div class="cat-section-head">
+                <div>
+                  <div class="cat-section-title">
+                    <span class="cat-dot" style="background:${esc(cfg.color)}"></span>
+                    <h2>${cfg.icon} ${esc(cfg.label)}</h2>
+                    <span class="cat-section-badge">${catGuides.length} ${catGuides.length === 1 ? "guía" : "guías"}</span>
+                  </div>
+                  ${cfg.desc ? `<p class="cat-section-sub">${esc(cfg.desc)}</p>` : ""}
+                </div>
+                <button type="button" class="cat-section-link" onclick="window.GTA6_APP.selectHomeCat('${esc(catKey)}')">Ver solo esta categoría →</button>
               </div>
+              <div class="guides-grid">
+                ${catGuides.map(renderGuideCard).join("")}
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+      container.innerHTML = sectionsHtml;
+      return;
+    }
+
+    // Vista filtrada por categoría o búsqueda
+    const cfg = homeCat !== "all" ? DATA.categories[homeCat] : null;
+    const headerHtml = cfg
+      ? `
+        <div class="cat-section-head">
+          <div>
+            <div class="cat-section-title">
+              <span class="cat-dot" style="background:${esc(cfg.color)}"></span>
+              <h2>${cfg.icon} ${esc(cfg.label)}</h2>
+              <span class="cat-section-badge">${list.length} ${list.length === 1 ? "guía" : "guías"}</span>
             </div>
-          </article>
-        `;
-      })
-      .join("");
+            ${cfg.desc ? `<p class="cat-section-sub">${esc(cfg.desc)}</p>` : ""}
+          </div>
+          <button type="button" class="cat-section-link" onclick="window.GTA6_APP.selectHomeCat('all')">← Ver todas las categorías</button>
+        </div>
+      `
+      : `<div class="cat-section-head"><div class="cat-section-title"><h2>Resultados para "${esc(homeQuery)}"</h2><span class="cat-section-badge">${list.length}</span></div></div>`;
+
+    container.innerHTML = `
+      <section class="cat-section">
+        ${headerHtml}
+        <div class="guides-grid">${list.map(renderGuideCard).join("")}</div>
+      </section>
+    `;
   }
 
   /* ==================== GUIDE STEP-BY-STEP VIEW ==================== */
@@ -215,6 +319,41 @@ window.GTA6_APP = (function () {
       `
       : "";
 
+    const codeTableHtml =
+      Array.isArray(g.codeTable) && g.codeTable.length
+        ? `
+        <details class="stats-collapse" open>
+          <summary>Tabla rápida de códigos fijos verificados (${g.codeTable.length} ubicaciones)</summary>
+          <div class="code-table-wrap">
+            <table class="code-table">
+              <thead>
+                <tr>
+                  <th>Ubicación / Operación</th>
+                  <th>Zona</th>
+                  <th>Código</th>
+                  <th>Botín / Pista</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${g.codeTable
+                  .map(
+                    (row) => `
+                  <tr>
+                    <td><strong>${esc(row.place)}</strong></td>
+                    <td>${esc(row.zone)}</td>
+                    <td><span class="code-pill">${esc(row.code)}</span></td>
+                    <td>${esc(row.loot)}</td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      `
+        : "";
+
     const pillsHtml = g.steps
       .map(
         (st, i) => `
@@ -272,6 +411,31 @@ window.GTA6_APP = (function () {
         .join("");
     }
 
+    const sameCat = DATA.guides.filter((x) => x.cat === g.cat && x.id !== g.id).slice(0, 3);
+    const catCfg = DATA.categories[g.cat];
+    const relatedHtml = sameCat.length
+      ? `
+        <section class="related-section">
+          <h3>Más en ${catCfg ? `${catCfg.icon} ${esc(catCfg.label)}` : "esta categoría"}</h3>
+          <div class="related-grid">
+            ${sameCat
+              .map(
+                (r) => `
+              <button type="button" class="related-card" onclick="window.GTA6_APP.openGuide('${esc(r.id)}')">
+                <img src="${esc(r.cover)}" alt="${esc(r.title)}" loading="lazy">
+                <div class="related-card-body">
+                  <strong>${esc(r.title)}</strong>
+                  <span>${esc(r.price)}</span>
+                </div>
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+      `
+      : "";
+
     container.innerHTML = `
       <div class="guide-topbar">
         <button type="button" class="btn btn-ghost btn-sm" onclick="window.GTA6_APP.goHome()">← Volver a guías</button>
@@ -288,6 +452,7 @@ window.GTA6_APP = (function () {
         <div class="facts-strip">${factsHtml}</div>
         ${g.tip ? `<div class="guide-tip">${g.tip}</div>` : ""}
         ${statsHtml}
+        ${codeTableHtml}
       </header>
 
       <div class="stepper-header">
@@ -299,6 +464,7 @@ window.GTA6_APP = (function () {
       </div>
 
       ${stepsBodyHtml}
+      ${relatedHtml}
     `;
   }
 
@@ -478,6 +644,16 @@ window.GTA6_APP = (function () {
       });
     }
 
+    const pendingBtn = document.getElementById("home-pending-toggle");
+    if (pendingBtn) {
+      pendingBtn.addEventListener("click", () => {
+        homeOnlyPending = !homeOnlyPending;
+        pendingBtn.classList.toggle("active", homeOnlyPending);
+        pendingBtn.textContent = homeOnlyPending ? "✓ Solo pendientes" : "☐ Solo pendientes";
+        renderCatalog();
+      });
+    }
+
     // Floating map FAB & modal close
     document.getElementById("guide-map-fab").addEventListener("click", openMapPopup);
     document.getElementById("btn-popup-close").addEventListener("click", closeMapPopup);
@@ -534,6 +710,7 @@ window.GTA6_APP = (function () {
     toggleDone,
     goHome,
     goFullMap,
+    selectHomeCat,
     openGuide,
     setStep,
     setStepMode,

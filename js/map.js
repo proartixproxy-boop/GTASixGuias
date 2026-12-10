@@ -1,7 +1,7 @@
 /* =========================================================
-   GTASixGuias v2.0 — Motor Dual de Mapa Ultra-HD (Leaflet)
+   GTASixGuias v3.0 — Motor Dual de Mapa Ultra-HD (Leaflet)
    1) Mapa en Popup dentro de cada guía (zoom exacto al edificio)
-   2) Mapa completo de Leonida (pestaña "Mapa de Leonida")
+   2) Mapa completo de Leonida organizado por categorías
    Teselas 1024px multi-zoom: Open GTA 6 Map (CC BY 4.0)
    ========================================================= */
 
@@ -26,6 +26,7 @@ window.GTA6_MAP = (function () {
   let fullMarkers = {};
   let fullActiveCats = new Set(Object.keys(DATA.categories));
   let fullSearch = "";
+  let fullOnlyPending = false;
   let fullCoordMode = false;
   let fullSelectedPin = null;
 
@@ -39,6 +40,12 @@ window.GTA6_MAP = (function () {
       .replace(/"/g, "&quot;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
+  }
+
+  function getCategoryOrder() {
+    return Array.isArray(DATA.categoryOrder) && DATA.categoryOrder.length
+      ? DATA.categoryOrder
+      : Object.keys(DATA.categories);
   }
 
   function getLeonidaBounds() {
@@ -236,8 +243,14 @@ window.GTA6_MAP = (function () {
   function renderFullFilters() {
     const box = document.getElementById("fullmap-filters");
     if (!box) return;
-    box.innerHTML = Object.entries(DATA.categories)
-      .map(([k, cfg]) => `<button type="button" class="pill active" data-fcat="${k}">${cfg.icon} ${cfg.label}</button>`)
+    const order = getCategoryOrder();
+    box.innerHTML = order
+      .map((k) => {
+        const cfg = DATA.categories[k];
+        if (!cfg) return "";
+        const cnt = DATA.pins.filter((p) => p.cat === k).length;
+        return `<button type="button" class="pill active" data-fcat="${k}">${cfg.icon} ${escAttr(cfg.shortLabel || cfg.label)}<span class="pill-count">${cnt}</span></button>`;
+      })
       .join("");
 
     box.querySelectorAll("button").forEach((btn) => {
@@ -262,6 +275,7 @@ window.GTA6_MAP = (function () {
 
     const visible = DATA.pins.filter((p) => {
       if (!fullActiveCats.has(p.cat)) return false;
+      if (fullOnlyPending && p.trackable && window.GTA6_APP && window.GTA6_APP.isDone(p.id)) return false;
       if (!fullSearch) return true;
       const q = fullSearch.toLowerCase();
       return p.name.toLowerCase().includes(q) || p.zone.toLowerCase().includes(q);
@@ -286,19 +300,38 @@ window.GTA6_MAP = (function () {
 
     const listEl = document.getElementById("fullmap-list");
     if (listEl) {
-      listEl.innerHTML = visible
-        .map(
-          (p) => `
-          <button type="button" class="pin-row ${p.id === fullSelectedPin ? "active" : ""}" data-pid="${p.id}">
-            <img src="${escAttr(p.thumb)}" alt="${escAttr(p.name)}" loading="lazy">
-            <div class="pin-row-info">
-              <div class="pin-row-title">${escAttr(p.name)}</div>
-              <div class="pin-row-sub">${escAttr(p.zone)}</div>
+      const order = getCategoryOrder();
+      const groupedHtml = order
+        .map((catKey) => {
+          const groupPins = visible.filter((p) => p.cat === catKey);
+          if (!groupPins.length) return "";
+          const cfg = DATA.categories[catKey];
+          const rows = groupPins
+            .map((p) => {
+              const done = window.GTA6_APP && window.GTA6_APP.isDone(p.id);
+              return `
+                <button type="button" class="pin-row ${p.id === fullSelectedPin ? "active" : ""} ${done ? "is-done" : ""}" data-pid="${p.id}">
+                  <img src="${escAttr(p.thumb)}" alt="${escAttr(p.name)}" loading="lazy">
+                  <div class="pin-row-info">
+                    <div class="pin-row-title">${escAttr(p.name)}</div>
+                    <div class="pin-row-sub">${escAttr(p.zone)}</div>
+                  </div>
+                  ${done ? '<span class="pin-row-check" title="Conseguido">✓</span>' : ""}
+                </button>
+              `;
+            })
+            .join("");
+          return `
+            <div class="pin-group-head">
+              <span><i class="cat-dot" style="background:${escAttr(cfg.color)}"></i> ${cfg.icon} ${escAttr(cfg.label)}</span>
+              <strong>${groupPins.length}</strong>
             </div>
-          </button>
-        `
-        )
+            ${rows}
+          `;
+        })
         .join("");
+
+      listEl.innerHTML = groupedHtml || `<p style="color:var(--muted);padding:10px;font-size:0.84rem">Sin marcadores visibles con este filtro.</p>`;
 
       listEl.querySelectorAll(".pin-row").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -325,6 +358,15 @@ window.GTA6_MAP = (function () {
 
     const fullResetBtn = document.getElementById("btn-full-reset");
     if (fullResetBtn) fullResetBtn.addEventListener("click", () => { if (fullMap) fullMap.fitBounds(getLeonidaBounds(), { padding: [12, 12] }); });
+
+    const fullPendingBtn = document.getElementById("btn-full-pending");
+    if (fullPendingBtn) {
+      fullPendingBtn.addEventListener("click", () => {
+        fullOnlyPending = !fullOnlyPending;
+        fullPendingBtn.textContent = fullOnlyPending ? "✓ Pendientes" : "☐ Pendientes";
+        renderFullPins();
+      });
+    }
 
     const fullCoordBtn = document.getElementById("btn-full-coords");
     if (fullCoordBtn) {

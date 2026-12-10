@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GTASixGuias — Guías Paso a Paso de GTA 6 y Mapa Ultra-HD</title>
-  <meta name="description" content="Guías limpias paso a paso de GTA 6 en español con mapa interactivo Ultra-HD de Leonida en popup, carrusel de capturas 1080p sin marcas de agua, coches blindados y armas únicas.">
+  <meta name="description" content="Guías limpias paso a paso de GTA 6 en español organizadas por categorías: coches especiales, blindados, base militar, búnkeres, armas únicas, cajas fuertes y mapa interactivo Ultra-HD de Leonida.">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="./css/style.css">
@@ -22,7 +22,7 @@
         <button type="button" class="nav-tab" data-view="fullmap">Mapa de Leonida</button>
       </nav>
 
-      <span class="progress-badge" id="progress-counter" title="Progreso guardado en este navegador">✓ 0 / 14</span>
+      <span class="progress-badge" id="progress-counter" title="Progreso guardado en este navegador">✓ 0 / 31</span>
     </div>
   </header>
 
@@ -33,17 +33,21 @@
         <span class="eyebrow">Grand Theft Auto VI · Guías en Español</span>
         <h1>Guías paso a paso con mapa Ultra-HD</h1>
         <p>
-          Elige una guía para seguirla paso a paso sin distracciones. Dentro de cada tutorial tendrás un botón flotante
-          en la esquina inferior derecha para abrir el <strong>mapa ampliable de Leonida</strong> y el <strong>carrusel de capturas exactas</strong>.
+          Todo organizado por categorías para seguir cada tutorial sin distracciones. Dentro de cada guía tienes el botón flotante
+          abajo a la derecha para abrir el <strong>mapa ampliable de Leonida</strong> y el <strong>carrusel de capturas 1080p sin marcas de agua</strong>.
         </p>
+        <div class="hero-summary" id="home-summary"></div>
       </section>
 
       <div class="catalog-bar">
         <div class="pill-group" id="home-cat-pills"></div>
-        <input type="search" id="home-search" class="search-box" placeholder="Buscar coche, arma o zona..." aria-label="Buscar guía">
+        <div class="catalog-tools">
+          <button type="button" class="pill pill-toggle" id="home-pending-toggle" title="Ocultar guías ya completadas">☐ Solo pendientes</button>
+          <input type="search" id="home-search" class="search-box" placeholder="Buscar coche, arma, código o zona..." aria-label="Buscar guía">
+        </div>
       </div>
 
-      <div class="guides-grid" id="guides-grid"></div>
+      <div class="catalog-sections" id="guides-grid"></div>
     </div>
   </main>
 
@@ -60,6 +64,7 @@
           <div class="pill-group" id="fullmap-filters"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <input type="search" id="fullmap-search" class="search-box" style="min-width:190px;padding:7px 11px" placeholder="Filtrar marcadores...">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-full-pending">☐ Pendientes</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-full-style">☀️ Día</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-full-reset">⟲ Centrar</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-full-coords">🎯 Coords</button>
