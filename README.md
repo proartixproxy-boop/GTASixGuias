@@ -9,12 +9,14 @@ Portal web interactivo alojado en **GitHub Pages** con un **mapa live Ultra-HD p
 - **Diseño editorial limpio sin amontonamiento:** 3 vistas separadas (*Catálogo de Guías*, *Guía Paso a Paso interactiva* y *Mapa completo de Leonida*).
 - **Guías paso a paso interactivas:** selector de pasos (`Paso 1 de N`) con navegación anterior/siguiente y opción de vista completa.
 - **Botón flotante de Mapa (abajo a la derecha dentro de cada guía):** abre un popup limpio con el **Mapa Live Ultra-HD** ya centrado en el edificio exacto (`Zoom 5.5` ampliable a `7.0` sin desenfoque, modo Noche/Día) + **carrusel de capturas descriptivas** (*Mapa 3D*, *Puerta de entrada*, *Ruta de acceso*, *Interior*, etc.).
-- **31 capturas reales en 1080p (WebP) 100% libres de marcas de agua.**
-- **4 Coches Blindados / Resistentes** con mapas regionales, zooms 3D del juego, entradas de infiltración, estadísticas oficiales de Pay 'N' Spray y pruebas balísticas:
-  1. **Bravado Devil's Rope Gauntlet** (*Hog Stars Garage*, Ambrosia — `$8,500`)
-  2. **Buckingham Bourbon Windsor** (*Sound4Sound Studio*, Stockyard — `$9,500`)
-  3. **Granforma Tsunami Zorrusso** (*Palladia Lane*, Peacock Estates — `$87,400`)
-  4. **Canis Gunrunner Kamacho** (*Leonida Carrier Warehouse*, Balsero — `$6,700`)
+- **55 capturas reales en 1080p (WebP) 100% libres de marcas de agua.**
+- **4 Coches Blindados / Resistentes** (*Devil's Rope Gauntlet*, *Bourbon Windsor*, *Tsunami Zorrusso*, *Gunrunner Kamacho*).
+- **5 Coches Especiales y Secretos** con fichas WAiNK y estadísticas oficiales:
+  1. **Truffade Andrew Node's Thrax** (*Starfish Island* — El más rápido: Vel `9.3`, misión No Flusher código `855-4013`, `$70,000`)
+  2. **Maibatsu '97 Penumbra FF (Tributo Paul Walker)** (*Rialto Islands* — sin localizador, `$6,750` o gratis en Cap. 2)
+  3. **Progen Royal Ruby Emerus** (*Rialto Islands* — abierto y sin localizador, `$29,900` / venta `$33,000`)
+  4. **Progen Purple Drank Emerus** (*Waxman Island* — en contenedor abierto y sin localizador, `$29,900`)
+  5. **Annis Drifter Elegy** (*Circuito de Port Gellhorn* — preparación drift, `$14,250`)
 - **Armas Únicas y Botín de Operaciones Ilegales:** Fusil **GRX-556**, Pistola **San4San K17**, Reloj **Crowex Octane 'Midas'** y Cajas Fuertes de Balsero (`9256`) y Sound4Sound Studio.
 - **Guía de Mecánicas Esenciales:** App **WAiNK**, **Clonador de Llaves (`key_cloner_v1.6.9`)**, talleres **Pay 'N' Spray** y truco de transporte contra localizadores avanzados.
 

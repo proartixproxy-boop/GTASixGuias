@@ -90,7 +90,8 @@ window.GTA6_APP = (function () {
     if (!box) return;
     const items = [
       { k: "all", label: "Todas" },
-      { k: "coches", label: "🚗 Coches Blindados" },
+      { k: "coches", label: "🛡️ Coches Blindados" },
+      { k: "especiales", label: "⭐ Coches Especiales" },
       { k: "armas", label: "🔫 Armas y Cajas Fuertes" },
       { k: "mecanicas", label: "🔧 Mecánicas" }
     ];

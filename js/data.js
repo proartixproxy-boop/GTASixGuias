@@ -20,10 +20,11 @@ window.GTA6_DATA = {
   },
 
   categories: {
-    coches:    { label: "Coches Blindados",      icon: "🚗", color: "#e11d74" },
-    armas:     { label: "Armas Únicas",          icon: "🔫", color: "#38bdf8" },
-    botin:     { label: "Cajas Fuertes y Botín", icon: "💰", color: "#f59e0b" },
-    mecanicas: { label: "Talleres y Mecánicas",  icon: "🔧", color: "#a78bfa" }
+    coches:     { label: "Coches Blindados",      icon: "🛡️", color: "#e11d74" },
+    especiales: { label: "Coches Especiales",     icon: "⭐", color: "#fb7185" },
+    armas:      { label: "Armas Únicas",          icon: "🔫", color: "#38bdf8" },
+    botin:      { label: "Cajas Fuertes y Botín", icon: "💰", color: "#f59e0b" },
+    mecanicas:  { label: "Talleres y Mecánicas",  icon: "🔧", color: "#a78bfa" }
   },
 
   zones: [
@@ -38,6 +39,8 @@ window.GTA6_DATA = {
     { name: "Ocean Beach",        x: 569.4, y: 476.0 },
     { name: "Balsero",            x: 441.6, y: 484.6 },
     { name: "Downtown Vice City", x: 496.4, y: 495.3 },
+    { name: "Rialto Islands",     x: 528.5, y: 470.0 },
+    { name: "Waxman Island",      x: 516.0, y: 503.0 },
     { name: "Starfish Island",    x: 540.3, y: 491.3 },
     { name: "VCIA (Aeropuerto)",  x: 437.8, y: 536.2 },
     { name: "Peacock Estates",    x: 477.5, y: 592.0 },
@@ -99,6 +102,71 @@ window.GTA6_DATA = {
       price: "$6,700 registro",
       shortDesc: "Todoterreno táctico 4x4 blindado con camuflaje hexagonal en la bahía sureste del almacén.",
       thumb: "./assets/img/24_kamacho_vehiculo_garaje.webp"
+    },
+    {
+      id: "thrax-node",
+      guideId: "andrew-nodes-thrax",
+      cat: "especiales",
+      name: "Truffade Andrew Node's Thrax",
+      zone: "1115 Sabal Circle · Starfish Island",
+      x: 537.8,
+      y: 498.6,
+      trackable: true,
+      price: "$70,000 registro",
+      shortDesc: "El hiperdeportivo más rápido de GTA 6 (Vel 9.3). Desbloqueable mediante la misión secreta No Flusher.",
+      thumb: "./assets/img/54_thrax_stats_taller.webp"
+    },
+    {
+      id: "penumbra-walker",
+      guideId: "penumbra-paul-walker",
+      cat: "especiales",
+      name: "Maibatsu '97 Penumbra FF (Paul Walker)",
+      zone: "Neptune Circle · Rialto Islands",
+      x: 529.5,
+      y: 472.0,
+      trackable: true,
+      price: "$6,750 (o Gratis Cap. 2)",
+      shortDesc: "Icónico tributo al Eclipse verde de Fast & Furious sin localizador. Entra por la puerta lateral del garaje.",
+      thumb: "./assets/img/39_penumbra_garaje_ficha.webp"
+    },
+    {
+      id: "royal-ruby-emerus",
+      guideId: "royal-ruby-emerus",
+      cat: "especiales",
+      name: "Progen Royal Ruby Emerus",
+      zone: "Mansión narco · Rialto Islands",
+      x: 527.9,
+      y: 474.1,
+      trackable: true,
+      price: "$29,900 registro",
+      shortDesc: "Superdeportivo Ultra-Luxe rojo sangre abierto y sin localizador (Venta: $33,000).",
+      thumb: "./assets/img/36_emerus_exterior.webp"
+    },
+    {
+      id: "purple-drank-emerus",
+      guideId: "purple-drank-emerus",
+      cat: "especiales",
+      name: "Progen Purple Drank Emerus",
+      zone: "Chatfield Storage & Logistics · Waxman Island",
+      x: 515.2,
+      y: 500.6,
+      trackable: true,
+      price: "$29,900 registro",
+      shortDesc: "Variante morada Ultra-Luxe oculta en un contenedor abierto, sin alarma ni localizador (Venta: $32,725).",
+      thumb: "./assets/img/44_purple_emerus_exterior.webp"
+    },
+    {
+      id: "drifter-elegy",
+      guideId: "annis-drifter-elegy",
+      cat: "especiales",
+      name: "Annis Drifter Elegy",
+      zone: "Quick Fix Autocare · Circuito de Port Gellhorn",
+      x: 301.38,
+      y: 433.91,
+      trackable: true,
+      price: "$14,250 registro",
+      shortDesc: "Skyline preparado de serie para drift dentro del taller del circuito, con localizador estándar.",
+      thumb: "./assets/img/48_drifter_elegy_drift.webp"
     },
     {
       id: "grx556",
@@ -218,13 +286,39 @@ window.GTA6_DATA = {
       thumb: "./assets/img/18_zorrusso_interior_garaje.webp"
     },
     {
+      id: "pns-waxman",
+      guideId: "mecanicas-robo-registro",
+      cat: "mecanicas",
+      name: "Pay 'N' Spray — Waxman Island",
+      zone: "Waxman Island · Vice City",
+      x: 516.3,
+      y: 502.9,
+      trackable: false,
+      price: "Taller de registro",
+      shortDesc: "A metros del contenedor del Progen Purple Drank Emerus y cerca de Rialto Islands.",
+      thumb: "./assets/img/44_purple_emerus_exterior.webp"
+    },
+    {
+      id: "pns-ocean-beach",
+      guideId: "mecanicas-robo-registro",
+      cat: "mecanicas",
+      name: "Pay 'N' Spray — Ocean Beach",
+      zone: "Ocean Beach · Vice Beach",
+      x: 569.4,
+      y: 483.3,
+      trackable: false,
+      price: "Taller de registro",
+      shortDesc: "El taller ideal al cruzar desde Starfish Island para registrar el Truffade Andrew Node's Thrax ($70,000).",
+      thumb: "./assets/img/54_thrax_stats_taller.webp"
+    },
+    {
       id: "key-cloner",
       guideId: "mecanicas-robo-registro",
       cat: "mecanicas",
       name: "Clonador de Llaves (Key Cloner v1.6.9)",
       zone: "Hathaway Apartments Garage · Ocean Beach",
-      x: 569.4,
-      y: 483.3,
+      x: 567.0,
+      y: 472.0,
       trackable: true,
       price: "Misión Cap. 3 (Randy)",
       shortDesc: "Completa 'Clonin' Keys, Makin' Gs' en Ocean Beach para abrir superdeportivos sin llave.",
@@ -486,6 +580,312 @@ window.GTA6_DATA = {
           text: "Elimina a los guardias de la planta baja (recoge el GRX-556 y el botín superior si quieres) y ve a la bahía sureste. Sube al Canis Gunrunner Kamacho, sal por el portón abierto y regístralo en Pay 'N' Spray Balsero por $6,700.",
           img: "./assets/img/24_kamacho_vehiculo_garaje.webp",
           cap: "El Canis Gunrunner Kamacho listo para escapar por el muelle sureste."
+        }
+      ]
+    },
+
+    {
+      id: "andrew-nodes-thrax",
+      pinId: "thrax-node",
+      relatedPins: ["thrax-node", "pns-ocean-beach"],
+      cat: "especiales",
+      badge: "Coche Especial · Top Velocidad",
+      price: "$70,000 registro",
+      title: "Truffade Andrew Node's Thrax",
+      subtitle: "El hiperdeportivo más rápido de GTA 6 (Vel 9.3), oculto tras la misión secreta No Flusher.",
+      location: "1115 Sabal Circle · Starfish Island",
+      cover: "./assets/img/54_thrax_stats_taller.webp",
+      summary: "Un Bugatti Divo azul cobalto exclusivo sin localizador en el garaje de Andrew Node. Desbloquéalo escaneando 10 grafitis No Flusher y entrando con el código 855-4013.",
+      facts: [
+        { k: "Velocidad / Rating", v: "9.3 · 849 [A] (Élite)" },
+        { k: "Registro", v: "$70,000 (Pay 'N' Spray)" },
+        { k: "Código guarida", v: "855-4013 (Ocean Beach)" },
+        { k: "Localizador", v: "NINGUNO (Requisito: Cap. 3)" }
+      ],
+      stats: [
+        { label: "Velocidad", val: 9.3 },
+        { label: "Aceleración", val: 8.9 },
+        { label: "Manejo asfalto", val: 7.5 },
+        { label: "Todoterreno", val: 3.8 },
+        { label: "Resistencia", val: 3.0 }
+      ],
+      tip: "<strong>Atajo sigiloso:</strong> el garaje de la mansión permanece cerrado hasta completar la pista del portátil en la guarida de Ocean Beach (código <strong>855-4013</strong>). Una vez desbloqueado, no tiene localizador.",
+      carousel: [
+        { role: "📍 Mapa Starfish Island", img: "./assets/img/50_thrax_mapa_starfish.webp", cap: "Mansión de Andrew Node en 1115 Sabal Circle (extremo sureste de Starfish Island)." },
+        { role: "🎨 Grafiti No Flusher", img: "./assets/img/51_thrax_tag_noflusher.webp", cap: "Símbolo azul de inodoro tachado en las aceras de Vice Beach para escanear con WAiNK." },
+        { role: "🗺️ Guarida Ocean Beach", img: "./assets/img/52_thrax_mapa_guarida.webp", cap: "Ubicación del encuentro 'Meet with cantclonethis888' en Ocean Beach (código 855-4013)." },
+        { role: "🚪 Garaje de la mansión", img: "./assets/img/53_thrax_garaje_mansion.webp", cap: "Puerta blanca del garaje en Sabal Circle, Starfish Island." },
+        { role: "🚗 Interior del garaje", img: "./assets/img/55_thrax_interior.webp", cap: "El Truffade Andrew Node's Thrax azul aparcado en el garaje privado." },
+        { role: "📊 Stats Pay 'N' Spray", img: "./assets/img/54_thrax_stats_taller.webp", cap: "Ficha oficial verificada en Pay 'N' Spray Ocean Beach: Vel 9.3, Acel 8.9, Rating 849 [A]." }
+      ],
+      steps: [
+        {
+          short: "10 Grafitis",
+          title: "Escanea 10 grafitis 'No Flusher' en Vice Beach con WAiNK",
+          text: "A partir del Capítulo 3 (cuando recibas el mensaje sobre pintadas extrañas), recorre las aceras de Ocean Beach y Vice Beach buscando los símbolos azules de inodoro tachado en el suelo. Escanea 10 de los 15 disponibles con la cámara de WAiNK.",
+          img: "./assets/img/51_thrax_tag_noflusher.webp",
+          cap: "Ejemplo de grafiti azul No Flusher en la acera para escanear con WAiNK."
+        },
+        {
+          short: "Guarida 855-4013",
+          title: "Entra en la guarida de Ocean Beach con el código 855-4013",
+          text: "Al completar el 10.º escaneo recibirás la ubicación de la guarida ('Meet with cantclonethis888') en Ocean Beach. Introduce el código 855-4013 en el teclado junto a la puerta y consulta el portátil del interior para obtener la dirección exacta: 1115 Sabal Circle, Starfish Island.",
+          img: "./assets/img/52_thrax_mapa_guarida.webp",
+          cap: "Ubicación en el mapa de la guarida de Ocean Beach."
+        },
+        {
+          short: "Mansión",
+          title: "Ve al 1115 de Sabal Circle en Starfish Island",
+          text: "Cruza a Starfish Island y dirígete a la gran mansión del lado sureste (segunda casa a la derecha en Sabal Circle). Evita o neutraliza a los guardias privados y acércate al portón blanco del garaje.",
+          img: "./assets/img/53_thrax_garaje_mansion.webp",
+          cap: "Acceso al garaje blanco de la mansión de Andrew Node."
+        },
+        {
+          short: "Robar Thrax",
+          title: "Abre el garaje y llévate el Truffade Andrew Node's Thrax",
+          text: "Dentro te espera el exclusivo Truffade Thrax azul cobalto y negro mate, completamente libre de localizador. Sube al volante y sal hacia el este por el puente hacia Vice Beach.",
+          img: "./assets/img/55_thrax_interior.webp",
+          cap: "El Truffade Andrew Node's Thrax dentro del garaje."
+        },
+        {
+          short: "Registro $70k",
+          title: "Regístralo en Pay 'N' Spray Ocean Beach por $70,000",
+          text: "Nada más cruzar a Ocean Beach, entra en Pay 'N' Spray y paga los $70,000 de registro para asegurarlo para siempre en tu garaje personal. Con 9.3 de velocidad es el rey absoluto de las autopistas de Leonida.",
+          img: "./assets/img/54_thrax_stats_taller.webp",
+          cap: "Estadísticas verificadas del Truffade Andrew Node's Thrax en Pay 'N' Spray Ocean Beach."
+        }
+      ]
+    },
+
+    {
+      id: "penumbra-paul-walker",
+      pinId: "penumbra-walker",
+      relatedPins: ["penumbra-walker", "royal-ruby-emerus", "pns-waxman"],
+      cat: "especiales",
+      badge: "Coche Especial · Easter Egg",
+      price: "$6,750 (Gratis Cap. 2)",
+      title: "Maibatsu '97 Penumbra FF (Tributo Paul Walker)",
+      subtitle: "El mítico Eclipse verde de Fast & Furious con matrícula 'HAD YOU' y sin localizador.",
+      location: "Neptune Circle · Rialto Islands",
+      cover: "./assets/img/39_penumbra_garaje_ficha.webp",
+      summary: "Uno de los mejores secretos conseguibles desde el principio del juego. Sin localizador y gratis si lo registras como tu primer coche con Moses en el Capítulo 2.",
+      facts: [
+        { k: "Acceso / Alarma", v: "Cerrado · Con alarma" },
+        { k: "Localizador", v: "NINGUNO" },
+        { k: "Registro / Venta", v: "$6,750 (o Gratis) / $2,035" },
+        { k: "Zona", v: "Rialto Islands (Neptune Circle)" }
+      ],
+      stats: null,
+      tip: "<strong>Consíguelo 100 % GRATIS:</strong> si llevas este Penumbra FF a <strong>Moses Watkins</strong> en el Capítulo 2 como tu <strong>primer registro gratuito</strong>, te ahorras los $6,750.",
+      carousel: [
+        { role: "📍 Mapa exacto", img: "./assets/img/37_penumbra_mapa.webp", cap: "Villa residencial en Neptune Circle, en la parte central de Rialto Islands." },
+        { role: "🚪 Puerta lateral", img: "./assets/img/38_penumbra_puerta_lateral.webp", cap: "Puerta lateral peatonal junto al portón blanco del garaje (ábrela para colarte)." },
+        { role: "🚗 Ficha WAiNK interior", img: "./assets/img/39_penumbra_garaje_ficha.webp", cap: "Maibatsu '97 Penumbra FF dentro del garaje: sin localizador y $6,750 de registro." },
+        { role: "☀️ Salida del garaje", img: "./assets/img/40_penumbra_exterior.webp", cap: "Abre el portón blanco desde dentro, sube al coche y sal hacia Vice City." }
+      ],
+      steps: [
+        {
+          short: "Mapa",
+          title: "Dirígete a Neptune Circle en Rialto Islands",
+          text: "Cruza el puente entre Vice City y Vice Beach hacia las islas residenciales de Rialto Islands. La casa exacta está justo junto al extremo del puente en la esquina norte de Neptune Circle.",
+          img: "./assets/img/37_penumbra_mapa.webp",
+          cap: "Ubicación exacta en el mapa de Rialto Islands."
+        },
+        {
+          short: "Puerta lateral",
+          title: "Entra al garaje por la puerta peatonal derecha",
+          text: "No hace falta forzar el portón grande desde fuera: justo a la derecha de la puerta blanca del garaje hay una puerta lateral de madera que puedes abrir directamente para colarte.",
+          img: "./assets/img/38_penumbra_puerta_lateral.webp",
+          cap: "Puerta lateral junto al garaje blanco."
+        },
+        {
+          short: "Escáner",
+          title: "Verifica el Maibatsu '97 Penumbra FF",
+          text: "Dentro verás el icónico coupé verde con gráficos azules y alerón trasero. Aunque está cerrado con alarma, NO lleva localizador ('TRACKER: NONE'), así que podrás quedártelo desde muy temprano.",
+          img: "./assets/img/39_penumbra_garaje_ficha.webp",
+          cap: "Ficha oficial WAiNK confirmando sin localizador y $6,750 de registro."
+        },
+        {
+          short: "Escape",
+          title: "Sube el portón, rompe el cristal y regístralo",
+          text: "Abre el portón del garaje desde el interior, fuerza la puerta del coche (o usa Slim Jim) y acelera para despistar la alarma. Regístralo en Pay 'N' Spray por $6,750 o gratis con Moses como primer registro.",
+          img: "./assets/img/40_penumbra_exterior.webp",
+          cap: "Saliendo del garaje con el tributo a Paul Walker."
+        }
+      ]
+    },
+
+    {
+      id: "royal-ruby-emerus",
+      pinId: "royal-ruby-emerus",
+      relatedPins: ["royal-ruby-emerus", "penumbra-walker", "pns-waxman"],
+      cat: "especiales",
+      badge: "Coche Especial · Ultra-Luxe",
+      price: "$29,900 registro",
+      title: "Progen Royal Ruby Emerus",
+      subtitle: "Superdeportivo Ultra-Luxe rojo sangre abierto, sin alarma y sin localizador.",
+      location: "Mansión narco · Rialto Islands (junto al Penumbra FF)",
+      cover: "./assets/img/36_emerus_exterior.webp",
+      summary: "Un superdeportivo de élite inspirado en el McLaren Senna aparcado en una mansión de Rialto Islands. Está desbloqueado, sin seguridad y sin localizador.",
+      facts: [
+        { k: "Acceso / Seguridad", v: "ABIERTO · Desactivada" },
+        { k: "Localizador", v: "NINGUNO" },
+        { k: "Registro / Venta", v: "$29,900 / $33,000" },
+        { k: "Colección", v: "Ultra-Luxe (1/19)" }
+      ],
+      stats: null,
+      tip: "<strong>Doble recompensa en la misma isla:</strong> esta mansión está a pocos metros del <em>Maibatsu '97 Penumbra FF</em>, y dentro del despacho principal también hay una <strong>caja fuerte</strong> lista para abrir.",
+      carousel: [
+        { role: "📍 Mapa Rialto Islands", img: "./assets/img/32_emerus_mapa.webp", cap: "Mansión en la parte sur de Rialto Islands (evento de oportunidad de robo)." },
+        { role: "🚪 Verja de entrada", img: "./assets/img/33_emerus_puerta.webp", cap: "Verja metálica negra lateral para infiltrarte en la propiedad." },
+        { role: "🏊 Ruta por la piscina", img: "./assets/img/34_emerus_piscina.webp", cap: "Pasillo exterior junto a la piscina que rodea a los guardias." },
+        { role: "🚗 Coche y ficha WAiNK", img: "./assets/img/35_emerus_garaje_ficha.webp", cap: "Progen Royal Ruby Emerus bajo el porche: ABIERTO, sin localizador y $29,900 registro." },
+        { role: "☀️ Vista en autopista", img: "./assets/img/36_emerus_exterior.webp", cap: "Escapando por el puente hacia Vice City con el Royal Ruby Emerus." }
+      ],
+      steps: [
+        {
+          short: "Mapa",
+          title: "Localiza la mansión en el sur de Rialto Islands",
+          text: "Apenas a una manzana al sur del Penumbra FF encontrarás una gran mansión moderna vigilada por guardias de un capo local.",
+          img: "./assets/img/32_emerus_mapa.webp",
+          cap: "Marcador exacto en Rialto Islands."
+        },
+        {
+          short: "Infiltración",
+          title: "Cruza la verja y bordea por la zona de la piscina",
+          text: "Entra por la verja negra y avanza por el lateral de la piscina despejando a los guardias en sigilo (si entras al salón acristalado también encontrarás una caja fuerte en la estantería negra).",
+          img: "./assets/img/34_emerus_piscina.webp",
+          cap: "Paso junto a la piscina hacia el porche de coches."
+        },
+        {
+          short: "Vehículo",
+          title: "Sube al Royal Ruby Emerus (abierto y sin localizador)",
+          text: "Bajo el porche cubierto, junto a un SUV negro, brilla el Progen Royal Ruby Emerus rojo y negro. Al escanearlo confirmarás que está UNLOCKED, con seguridad desactivada y sin localizador.",
+          img: "./assets/img/35_emerus_garaje_ficha.webp",
+          cap: "Ficha WAiNK oficial: abierto, sin localizador, registro $29,900 y venta $33,000."
+        },
+        {
+          short: "Registro",
+          title: "Sal hacia Vice City y regístralo por $29,900",
+          text: "Cruza el puente hacia el continente y llévalo a Pay 'N' Spray Waxman Island o Stockyard para registrarlo por $29,900 (o véndelo por $33,000 si buscas dinero rápido).",
+          img: "./assets/img/36_emerus_exterior.webp",
+          cap: "El Progen Royal Ruby Emerus rumbo a Vice City."
+        }
+      ]
+    },
+
+    {
+      id: "purple-drank-emerus",
+      pinId: "purple-drank-emerus",
+      relatedPins: ["purple-drank-emerus", "pns-waxman"],
+      cat: "especiales",
+      badge: "Coche Especial · Ultra-Luxe",
+      price: "$29,900 registro",
+      title: "Progen Purple Drank Emerus",
+      subtitle: "Hiperdeportivo morado escondido en un contenedor de Waxman Island, sin localizador.",
+      location: "Chatfield Storage & Logistics · Waxman Island",
+      cover: "./assets/img/44_purple_emerus_exterior.webp",
+      summary: "Escondido por ladrones de coches dentro de un contenedor en el muelle de Waxman Island. Está desbloqueado, sin localizador y a 20 segundos de un Pay 'N' Spray.",
+      facts: [
+        { k: "Acceso / Seguridad", v: "ABIERTO · Desactivada" },
+        { k: "Localizador", v: "NINGUNO" },
+        { k: "Registro / Venta", v: "$29,900 / $32,725" },
+        { k: "Zona", v: "Waxman Island (Muelle)" }
+      ],
+      stats: null,
+      tip: "<strong>El superdeportivo más fácil de registrar:</strong> el <strong>Pay 'N' Spray de Waxman Island</strong> está prácticamente en la misma calle, a pocos metros de la salida del muelle.",
+      carousel: [
+        { role: "📍 Mapa Waxman Island", img: "./assets/img/41_purple_emerus_mapa.webp", cap: "Chatfield Storage & Logistics en el extremo sur del muelle de Waxman Island." },
+        { role: "🚪 Patio de contenedores", img: "./assets/img/42_purple_emerus_patio.webp", cap: "Recinto portuario vigilado entre contenedores marítimos y oficinas." },
+        { role: "📦 Contenedor y ficha", img: "./assets/img/43_purple_emerus_contenedor.webp", cap: "Progen Purple Drank Emerus dentro del contenedor abierto: sin localizador, $29,900." },
+        { role: "☀️ Vista en calle", img: "./assets/img/44_purple_emerus_exterior.webp", cap: "El Purple Drank Emerus saliendo del muelle hacia el Pay 'N' Spray." }
+      ],
+      steps: [
+        {
+          short: "Mapa",
+          title: "Ve a Chatfield Storage & Logistics en Waxman Island",
+          text: "Conduce a la isla industrial de Waxman Island (al este del centro de Vice City) y localiza el muelle portuario de Chatfield Storage & Logistics junto al agua.",
+          img: "./assets/img/41_purple_emerus_mapa.webp",
+          cap: "Ubicación exacta de Chatfield Storage & Logistics en Waxman Island."
+        },
+        {
+          short: "Patio",
+          title: "Despeja a los ladrones del patio de contenedores",
+          text: "Entra al recinto entre los contenedores marítimos y elimina a los guardias armados que custodian la mercancía robada junto al embarcadero.",
+          img: "./assets/img/42_purple_emerus_patio.webp",
+          cap: "Interior del patio portuario de Waxman Island."
+        },
+        {
+          short: "Contenedor",
+          title: "Saca el Purple Drank Emerus del contenedor abierto",
+          text: "Mira dentro del contenedor metálico abierto junto al agua: allí está escondido el Progen Purple Drank Emerus morado, completamente abierto (UNLOCKED) y sin localizador.",
+          img: "./assets/img/43_purple_emerus_contenedor.webp",
+          cap: "Ficha WAiNK oficial: abierto, sin localizador, registro $29,900 y venta $32,725."
+        },
+        {
+          short: "Registro",
+          title: "Regístralo al instante en Pay 'N' Spray Waxman Island",
+          text: "Sal por el muelle y conduce apenas unas decenas de metros hasta el Pay 'N' Spray de la propia Waxman Island para registrarlo por $29,900 (o venderlo por $32,725).",
+          img: "./assets/img/44_purple_emerus_exterior.webp",
+          cap: "Conduciendo el Progen Purple Drank Emerus por Waxman Island."
+        }
+      ]
+    },
+
+    {
+      id: "annis-drifter-elegy",
+      pinId: "drifter-elegy",
+      relatedPins: ["drifter-elegy", "pns-gellhorn"],
+      cat: "especiales",
+      badge: "Coche Especial · Drift",
+      price: "$14,250 registro",
+      title: "Annis Drifter Elegy",
+      subtitle: "Nissan Skyline de competición preparado para derrapar desde el primer segundo.",
+      location: "Quick Fix Autocare · Circuito al sur de Port Gellhorn",
+      cover: "./assets/img/48_drifter_elegy_drift.webp",
+      summary: "Un deportivo japonés con vinilos TORQ de competición y preparación drift dentro del taller del circuito de carreras al sur de Port Gellhorn.",
+      facts: [
+        { k: "Acceso / Alarma", v: "Cerrado · Con alarma" },
+        { k: "Localizador", v: "ESTÁNDAR (Pay 'N' Spray)" },
+        { k: "Registro / Venta", v: "$14,250 / $4,110" },
+        { k: "Zona", v: "Circuito Port Gellhorn" }
+      ],
+      stats: null,
+      tip: "<strong>Localizador estándar:</strong> al llevar rastreador amarillo estándar necesitarás haber desbloqueado el registro en <strong>Pay 'N' Spray (Capítulo 3)</strong> para guardarlo de forma permanente.",
+      carousel: [
+        { role: "📍 Mapa del circuito", img: "./assets/img/45_drifter_elegy_mapa.webp", cap: "Quick Fix Autocare situado junto a las curvas del circuito al sur de Port Gellhorn." },
+        { role: "🚪 Entrada del taller", img: "./assets/img/46_drifter_elegy_entrada.webp", cap: "Acceso abierto a la nave de Quick Fix Autocare." },
+        { role: "🚗 Ficha WAiNK interior", img: "./assets/img/47_drifter_elegy_ficha.webp", cap: "Annis Drifter Elegy bajo la bandera de EE. UU.: localizador estándar, $14,250 registro." },
+        { role: "💨 Prueba de drift", img: "./assets/img/48_drifter_elegy_drift.webp", cap: "El Annis Drifter Elegy derrapando en el circuito nada más sacarlo del taller." }
+      ],
+      steps: [
+        {
+          short: "Mapa",
+          title: "Ve al circuito de carreras al sur de Port Gellhorn",
+          text: "Conduce al sur de Port Gellhorn (Condado de Kelly) hasta el complejo del circuito de tierra/asfalto y localiza los boxes de Quick Fix Autocare junto a la recta principal.",
+          img: "./assets/img/45_drifter_elegy_mapa.webp",
+          cap: "Ubicación exacta de Quick Fix Autocare en el circuito."
+        },
+        {
+          short: "Taller",
+          title: "Entra al garaje de Quick Fix Autocare",
+          text: "Accede directamente por la puerta abierta del taller mecánico; al fondo, debajo de la bandera estadounidense colgada en la pared, verás el coche preparado.",
+          img: "./assets/img/46_drifter_elegy_entrada.webp",
+          cap: "Entrada interior del taller Quick Fix Autocare."
+        },
+        {
+          short: "Ficha",
+          title: "Escanea el Annis Drifter Elegy",
+          text: "Lleva diseño negro TORQ con gran alerón trasero y suspensión drift. Su ficha WAiNK marca acceso cerrado con alarma, localizador estándar y $14,250 de registro.",
+          img: "./assets/img/47_drifter_elegy_ficha.webp",
+          cap: "Ficha oficial WAiNK: localizador estándar, venta $4,110 y registro $14,250."
+        },
+        {
+          short: "Registro",
+          title: "Sácalo a pista y llévalo a Pay 'N' Spray Port Gellhorn",
+          text: "Fuerza la puerta (o usa Key Cloner), prueba sus derrapes en el circuito y sube hacia el norte hasta el Pay 'N' Spray de Port Gellhorn para registrarlo por $14,250.",
+          img: "./assets/img/48_drifter_elegy_drift.webp",
+          cap: "El Annis Drifter Elegy derrapando a la salida del taller."
         }
       ]
     },
